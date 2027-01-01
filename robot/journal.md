@@ -1,11 +1,11 @@
 # Journal du robot
 
-Dernier changement : 01/01/2027 à 23:18 (heure de Paris)
+Dernier changement : 01/01/2027 à 23:34 (heure de Paris)
 
-- YouTube : pas encore branché
+- YouTube : refusé (401 : invalid_client The OAuth client was not found.)
 - Instagram : pas encore branché
 - YouTube anglais : pas encore branché
-- Vidéos d'avance : 29, jusqu'au 14/01
+- Vidéos d'avance : 31, jusqu'au 14/01
 
 À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
@@ -23,8 +23,10 @@ Dernier changement : 01/01/2027 à 23:18 (heure de Paris)
 | 06/01 10:00 | MA MÈRE EST LA MÉTÉO ⛈️ #shorts | à venir | non prévu | non prévu |
 | 06/01 20:30 | BOUGE PAS 🫵 (surtout ton pouce) #shorts | à venir | non prévu | non prévu |
 | 07/01 10:00 | JE SUIS UN PNJ 😭 (j'ai qu'une phrase) #shorts | à venir | non prévu | non prévu |
+| 07/01 20:30 | MA MÈRE EST LE BOSS FINAL 💀 #shorts | à venir | non prévu | non prévu |
 | 08/01 10:00 | Dans cette ville, tu te recharges avec des câlins 🔋 #shorts | à venir | à venir | non prévu |
 | 08/01 20:30 | Dans cette ville, « à table » te fait APPARAÎTRE à table 🍝 #shorts | à venir | à venir | non prévu |
+| 08/01 21:30 | EVERYBODY FORGETS ME 😭 #shorts | non prévu | non prévu | à venir |
 | 09/01 01:30 | DON'T SWIPE 😭 #shorts | non prévu | non prévu | à venir |
 | 09/01 10:00 | Dans cette ville, quand tu rigoles, tu DÉCOLLES 😂 #shorts | à venir | à venir | non prévu |
 | 09/01 20:30 | Dans cette ville, ton doudou se bat pour toi la nuit 🧸 #shorts | à venir | à venir | non prévu |
