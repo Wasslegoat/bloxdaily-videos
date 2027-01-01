@@ -162,5 +162,15 @@
  "alertes": {
   "youtube_en : miniatures refusées tant que la chaîne n'est pas vérifiée par téléphone (https://www.youtube.com/verify), elles seront mises toutes seules ensuite": "01/01/2027"
  },
- "miniatures_bloquees": {}
+ "miniatures_bloquees": {},
+ "v46_en": {
+  "youtube_en": {
+   "statut": "programmé le 05/01 à 01:30",
+   "lien": "https://youtu.be/9AMoxBOtB7M",
+   "video": "9AMoxBOtB7M",
+   "miniature": "à mettre",
+   "envoye": "02/01/2027",
+   "le": "02/01/2027 00:05"
+  }
+ }
 }
