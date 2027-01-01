@@ -395,6 +395,25 @@
   "sous_titres": "ville/srt/v47_en.srt"
  },
  {
+  "id": "v45_en",
+  "quand": "2027-01-08T01:30",
+  "reseaux": [
+   "youtube_en"
+  ],
+  "titre": "DON'T MOVE 🫵 (especially your thumb) #shorts",
+  "texte": "In this town, when the music stops, nobody moves 🧍 The teacher sneezed: now he talks like a duck 🦆 And Grandpa Marcel hasn't moved for 30 years. Now I know why 💛\n\nDid you move? Then write QUACK QUACK 🦆👇\n\n#inthistown #story #storytime #animation",
+  "tags": [
+   "in this town",
+   "story",
+   "storytime",
+   "animation",
+   "funny story"
+  ],
+  "video": "ville/v45_en.mp4",
+  "miniature": "ville/miniatures/v45_en.jpg",
+  "sous_titres": "ville/srt/v45_en.srt"
+ },
+ {
   "id": "v25",
   "quand": "2027-01-08T10:00",
   "reseaux": [
