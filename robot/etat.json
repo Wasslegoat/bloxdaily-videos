@@ -165,5 +165,8 @@
   "v43_en miniature : 403 : The authenticated user doesn't have permissions to upload and set custom video thumbnails.": "01/01/2027",
   "v41_en miniature : 403 : The authenticated user doesn't have permissions to upload and set custom video thumbnails.": "01/01/2027",
   "v42_en miniature : 403 : The authenticated user doesn't have permissions to upload and set custom video thumbnails.": "01/01/2027"
+ },
+ "miniatures_bloquees": {
+  "youtube_en": "2027-01-01T22:52+00:00"
  }
 }
