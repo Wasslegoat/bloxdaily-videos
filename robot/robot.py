@@ -34,8 +34,9 @@ def maintenant():
     return datetime.now(timezone.utc)
 
 
-def heure(v):
-    return datetime.fromisoformat(v["quand"]).replace(tzinfo=PARIS)
+def heure(v, reseau=""):
+    """Heure prévue ; sur YouTube, une vidéo manquée garde à la place son heure de rattrapage."""
+    return datetime.fromisoformat(etat.get(v["id"], {}).get(reseau, {}).get("rattrapage") or v["quand"]).replace(tzinfo=PARIS)
 
 
 def appel(url, donnees=None, entetes=None, methode=None, delai=120):
@@ -85,7 +86,8 @@ def sauve(message="Robot : mise à jour du journal"):
         c = []
         for _, r in R:
             e = etat.get(v["id"], {}).get(r, {})
-            c.append("non prévu" if r not in v["reseaux"] else (f"[{e['statut']}]({e['lien']})" if e.get("lien") else e.get("statut", "à venir")))
+            attend = f"rattrapage le {heure(v, r):%d/%m à %H:%M}" if e.get("rattrapage") else "à venir"
+            c.append("non prévu" if r not in v["reseaux"] else (f"[{e['statut']}]({e['lien']})" if e.get("lien") else e.get("statut", attend)))
         lignes.append(f"| {heure(v):%d/%m %H:%M} | {v['titre'].replace('|', '/')} | {' | '.join(c)} |")
     (ICI / "journal.md").write_text("\n".join(lignes) + "\n")
     if os.environ.get("ROBOT_GIT") != "1":
@@ -143,19 +145,30 @@ class YouTube:
     def lit(self, quoi, **p):
         return appel(f"{YT}/youtube/v3/{quoi}?{urllib.parse.urlencode(p)}", entetes=self.auth)[1]
 
+    def rattrape(self):
+        """Une vidéo manquée (clé posée trop tard, panne) n'est pas perdue : elle prend la prochaine place libre, une de plus par jour."""
+        h, mn = (23, 30) if self.langue == "en" else (15, 0)
+        pris = {heure(v, self.reseau).date() for v in prog if etat.get(v["id"], {}).get(self.reseau, {}).get("rattrapage")}
+        jour = datetime.now(PARIS).replace(hour=h, minute=mn, second=0, microsecond=0)
+        for v in sorted(prog, key=heure):
+            if self.reseau not in v["reseaux"] or etat.get(v["id"], {}).get(self.reseau, {}).get("statut") or simple(v["titre"]) in self.titres or heure(v, self.reseau) - maintenant() >= -RETARD_MAX:
+                continue
+            while jour - maintenant() < timedelta(minutes=30) or jour.date() in pris:
+                jour += timedelta(days=1)
+            pris.add(jour.date())
+            note(v, self.reseau, rattrapage=f"{jour:%Y-%m-%dT%H:%M}")
+
     def passe(self, horizon, maxi):
         if not self.pret:
             return
-        for v in sorted(prog, key=heure):
-            reste = heure(v) - maintenant()
+        self.rattrape()
+        for v in sorted(prog, key=lambda v: heure(v, self.reseau)):
+            reste = heure(v, self.reseau) - maintenant()
             if self.reseau not in v["reseaux"] or etat.get(v["id"], {}).get(self.reseau, {}).get("statut") or reste > horizon or maxi <= 0:
                 continue
             deja = self.titres.get(simple(v["titre"]))
             if deja:
                 note(v, self.reseau, statut="déjà sur la chaîne", lien=f"https://youtu.be/{deja}", video=deja, miniature="non touchée")
-            elif reste < -RETARD_MAX:
-                note(v, self.reseau, statut="raté (trop tard, pas publié)")
-                erreurs.append(f"{v['id']} : raté sur {self.reseau}")
             else:
                 maxi -= 1
                 try:
@@ -171,7 +184,7 @@ class YouTube:
         statut = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "privacyStatus": "public"}
         prog_ = reste > timedelta(minutes=10)
         if prog_:
-            statut |= {"privacyStatus": "private", "publishAt": heure(v).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            statut |= {"privacyStatus": "private", "publishAt": heure(v, self.reseau).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
         infos = {"snippet": {"title": v["titre"], "description": v["texte"], "tags": v["tags"], "categoryId": "24", "defaultLanguage": self.langue, "defaultAudioLanguage": self.langue}, "status": statut}
         L = {k: x for k, x in v.get("langues", {}).items() if k != self.langue and x.get("titre")}
         if L:  # le titre et le texte s'affichent dans la langue du spectateur
@@ -180,7 +193,7 @@ class YouTube:
                      {**self.auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(video))})
         _, r = appel(h["Location"], video, {**self.auth, "Content-Type": "video/mp4"}, "PUT", 900)
         self.titres[simple(v["titre"])] = r["id"]
-        note(v, self.reseau, statut=f"programmé le {heure(v):%d/%m à %H:%M}" if prog_ else "publié", lien=f"https://youtu.be/{r['id']}", video=r["id"], miniature="à mettre")
+        note(v, self.reseau, statut=f"programmé le {heure(v, self.reseau):%d/%m à %H:%M}" if prog_ else "publié", lien=f"https://youtu.be/{r['id']}", video=r["id"], miniature="à mettre")
 
     def miniatures(self, duree):
         """YouTube n'accepte la miniature d'un Short qu'une fois la vidéo traitée."""

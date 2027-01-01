@@ -278,7 +278,7 @@ class Cerveau:
         """Nos vidéos du programme déjà visibles par tout le monde, depuis moins de n jours."""
         C = {}
         for v in self.R.prog:
-            e, age = self.R.etat.get(v["id"], {}).get("youtube", {}), self.t - self.R.heure(v)
+            e, age = self.R.etat.get(v["id"], {}).get("youtube", {}), self.t - self.R.heure(v, "youtube")
             vid = e.get("video") or (re.search(r"youtu\.be/([\w-]+)", e.get("lien", "")) or [0, None])[1]
             if vid and timedelta(0) < age < timedelta(days=jours):
                 C[vid] = v
@@ -292,7 +292,7 @@ class Cerveau:
         for vid, v in V:
             e = self.R.etat[v["id"]]["youtube"]
             texte = v.get("commentaire") or next((l for l in v["texte"].split("\n") if "👇" in l), None)
-            if not texte or e.get("commentaire") or self.t - self.R.heure(v) > timedelta(days=2):
+            if not texte or e.get("commentaire") or self.t - self.R.heure(v, "youtube") > timedelta(days=2):
                 continue
             try:
                 self.R.appel(f"{self.R.YT}/youtube/v3/commentThreads?part=snippet", json.dumps({"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": texte}}}}).encode(), {**self.yt.auth, "Content-Type": "application/json; charset=UTF-8"})
