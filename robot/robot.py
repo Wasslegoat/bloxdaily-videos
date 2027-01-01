@@ -113,6 +113,28 @@ def connexion(reseau, texte):
 
 
 # ---------- YouTube ----------
+FORMES = {"YT_CLIENT_ID": (r"\d{6,}-[a-z0-9]{20,}\.apps\.googleusercontent\.com", "l'ID client, qui finit par .apps.googleusercontent.com"),
+          "YT_CLIENT_SECRET": (r"GOCSPX-[\w-]{20,}", "le code secret, qui commence par GOCSPX-"),
+          "YT_REFRESH_TOKEN": (r"1//[\w-]{30,}", "le Refresh token, qui commence par 1//")}
+
+
+def range_cles(cles):
+    """Remet les clés d'aplomb (espaces, guillemets, texte autour, cases échangées, fin oubliée). Renvoie les clés et ce qui cloche, sans jamais citer une valeur."""
+    brut, propre, cloche = {k: re.sub(r"\s+", "", x) for k, x in cles.items()}, {}, []
+    for k, x in brut.items():
+        forme, nom = FORMES[k.removesuffix("_EN")]
+        trouve = next((m.group(0) for y in [x] + [y for c, y in brut.items() if c != k] if (m := re.search(forme, y))), None)
+        if not trouve and k == "YT_CLIENT_ID" and (m := re.search(r"\d{6,}-[a-z0-9]{32}(?![a-z0-9])", x)):
+            trouve = m.group(0) + ".apps.googleusercontent.com"
+        propre[k] = trouve or x
+        if not trouve:
+            debuts = {"YT_CLIENT_ID": r"^\d{6,}-", "YT_CLIENT_SECRET": "^GOCSPX-", "YT_REFRESH_TOKEN": "^1//"}
+            vu = next((("la bonne valeur, mais coupée" if c == k.removesuffix("_EN") else FORMES[c][1].split(",")[0]) for c, d in debuts.items() if re.search(d, x)), "")
+            vu = vu or ("une adresse e-mail" if "@" in x else "l'Access token" if x.startswith("ya29.") else "le code d'autorisation" if x.startswith("4/") else "juste un numéro" if x.isdigit() else "le nom du secret" if x.startswith("YT_") else "")
+            cloche.append(f"{k} n'a pas la bonne forme : il faut {nom}" + (f" (là, on dirait {vu})" if vu else ""))
+    return propre, cloche
+
+
 class YouTube:
     def __init__(self, reseau="youtube", jeton="YT_REFRESH_TOKEN", chaine=CHAINE, langue="fr"):
         self.reseau, self.chaine, self.langue = reseau, chaine, langue
@@ -123,6 +145,7 @@ class YouTube:
             return  # la chaîne anglaise est facultative : rien à signaler
         if manque:
             return connexion("youtube", "pas encore branché" + ("" if len(manque) == 3 else f" (il manque {', '.join(manque)})"))
+        cles, cloche = range_cles(cles)
         try:
             _, r = appel(OAUTH, urllib.parse.urlencode({"client_id": cles["YT_CLIENT_ID"], "client_secret": cles["YT_CLIENT_SECRET"], "refresh_token": cles[jeton], "grant_type": "refresh_token"}).encode())
             self.auth = {"Authorization": "Bearer " + r["access_token"]}
@@ -140,7 +163,7 @@ class YouTube:
             connexion(reseau, f"branché sur la chaîne {c[0]['snippet']['title']}")
         except Refus as e:
             erreurs.append(f"{reseau} : {e}")
-            connexion(reseau, f"refusé ({e})")
+            connexion(reseau, f"refusé ({e})" + "".join(f" ; {x}" for x in cloche))
 
     def lit(self, quoi, **p):
         return appel(f"{YT}/youtube/v3/{quoi}?{urllib.parse.urlencode(p)}", entetes=self.auth)[1]
