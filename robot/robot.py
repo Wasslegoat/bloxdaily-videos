@@ -17,7 +17,7 @@ IG = os.environ.get("ROBOT_IG", "https://graph.instagram.com")
 FICHIERS = os.environ.get("ROBOT_FICHIERS", "https://raw.githubusercontent.com/Wasslegoat/bloxdaily-videos/main")
 PAUSE = float(os.environ.get("ROBOT_PAUSE", "15"))
 CHAINE, COMPTE = "UCJJcIKvYoEs05HFdgs5bVxQ", "bloxdaily_official"  # garde-fou : jamais sur un autre compte
-CHAINE_EN = os.environ.get("ROBOT_CHAINE_EN", "")  # chaîne anglaise : à remplir quand elle existe ; vide = rien n'y part
+CHAINE_EN, NOM_EN = os.environ.get("ROBOT_CHAINE_EN", ""), "bloxdailystories"  # chaîne anglaise : trouvée par son nom si son identifiant n'est pas rempli
 AVANCE_YT, PAR_PASSAGE = timedelta(days=14), 12
 ATTENTE_IG, RETARD_MAX = timedelta(minutes=80), timedelta(hours=6)
 
@@ -125,8 +125,12 @@ class YouTube:
             _, r = appel(OAUTH, urllib.parse.urlencode({"client_id": cles["YT_CLIENT_ID"], "client_secret": cles["YT_CLIENT_SECRET"], "refresh_token": cles[jeton], "grant_type": "refresh_token"}).encode())
             self.auth = {"Authorization": "Bearer " + r["access_token"]}
             c = self.lit("channels", part="snippet", mine="true").get("items", [])
-            if c and not chaine:
-                return connexion(reseau, f"chaîne trouvée : {c[0]['snippet']['title']} ({c[0]['id']}), à confirmer avant d'y publier")
+            if c and not chaine:  # chaîne anglaise : reconnue à son nom exact, jamais la chaîne française
+                if c[0]["id"] == CHAINE:
+                    raise Refus("cette clé ouvre la chaîne française : refaire la connexion en choisissant BloxDaily Stories")
+                if re.sub(r"[^a-z]", "", c[0]["snippet"]["title"].lower()) != NOM_EN:
+                    return connexion(reseau, f"chaîne trouvée : {c[0]['snippet']['title']} ({c[0]['id']}), à confirmer avant d'y publier")
+                self.chaine = chaine = c[0]["id"]
             if not c or c[0]["id"] != chaine:
                 raise Refus("ce n'est pas la chaîne BloxDaily, rien n'est publié")
             self.titres = {simple(i["snippet"]["title"]): i["snippet"]["resourceId"]["videoId"] for i in self.lit("playlistItems", part="snippet", playlistId="UU" + chaine[2:], maxResults="50").get("items", [])}
