@@ -1,6 +1,6 @@
 # Journal du robot
 
-Dernier changement : 01/01/2027 à 23:49 (heure de Paris)
+Dernier changement : 01/01/2027 à 23:50 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
 - Instagram : pas encore branché
@@ -32,7 +32,7 @@ Dernier changement : 01/01/2027 à 23:49 (heure de Paris)
 | 09/01 10:00 | Dans cette ville, quand tu rigoles, tu DÉCOLLES 😂 #shorts | à venir | à venir | non prévu |
 | 09/01 20:30 | Dans cette ville, ton doudou se bat pour toi la nuit 🧸 #shorts | à venir | à venir | non prévu |
 | 09/01 21:30 | DON'T SMILE 😐 (it makes you older) #shorts | non prévu | non prévu | [programmé le 09/01 à 21:30](https://youtu.be/0uAP6tLpbqY) |
-| 10/01 01:30 | If you swallow, she hears you 👂😱 #shorts | non prévu | non prévu | à venir |
+| 10/01 01:30 | If you swallow, she hears you 👂😱 #shorts | non prévu | non prévu | [programmé le 10/01 à 01:30](https://youtu.be/cP4SKxflJRg) |
 | 10/01 10:00 | Dans cette ville, le dimanche, on ÉCHANGE nos parents 🔄 #shorts | à venir | à venir | non prévu |
 | 10/01 20:30 | Dans cette ville, tu reçois une lettre de TOI à 80 ans ✉️ #shorts | à venir | à venir | non prévu |
 | 11/01 10:00 | Dans cette ville, chaque secret devient une PIERRE 🎒 #shorts | à venir | à venir | non prévu |
