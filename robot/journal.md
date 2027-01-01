@@ -27,7 +27,7 @@ Dernier changement : 02/01/2027 à 00:05 (heure de Paris)
 | 06/01 20:30 | BOUGE PAS 🫵 (surtout ton pouce) #shorts | à venir | non prévu | non prévu |
 | 07/01 10:00 | JE SUIS UN PNJ 😭 (j'ai qu'une phrase) #shorts | à venir | non prévu | non prévu |
 | 07/01 20:30 | MA MÈRE EST LE BOSS FINAL 💀 #shorts | à venir | non prévu | non prévu |
-| 07/01 21:30 | THE DAD NOBODY WANTS 💔 #shorts | non prévu | non prévu | à venir |
+| 07/01 21:30 | THE DAD NOBODY WANTS 💔 #shorts | non prévu | non prévu | [programmé le 07/01 à 21:30](https://youtu.be/kEvTrAASRu4) |
 | 08/01 10:00 | Dans cette ville, tu te recharges avec des câlins 🔋 #shorts | à venir | à venir | non prévu |
 | 08/01 20:30 | Dans cette ville, « à table » te fait APPARAÎTRE à table 🍝 #shorts | à venir | à venir | non prévu |
 | 08/01 21:30 | EVERYBODY FORGETS ME 😭 #shorts | non prévu | non prévu | [programmé le 08/01 à 21:30](https://youtu.be/JPSZBKSEXv8) |
