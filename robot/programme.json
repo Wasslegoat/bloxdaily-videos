@@ -125,6 +125,31 @@
   }
  },
  {
+  "id": "v46",
+  "quand": "2027-01-04T20:30",
+  "reseaux": [
+   "youtube"
+  ],
+  "titre": "LIS PAS CE MOT 😭 #shorts",
+  "texte": "Dans cette ville, chaque fois que quelqu'un lit ce mot, y en a un qui apparaît 💚 Ça mange les chaussettes. Que la gauche 🧦 Et Enzo l'a écrit au tableau…\n\nT'en veux un chez toi ? Écris le mot 👇\n\n#danscetteville #histoire #storytime #animation",
+  "tags": [
+   "dans cette ville",
+   "histoire",
+   "storytime",
+   "animation"
+  ],
+  "video": "ville/v46.mp4",
+  "miniature": "ville/miniatures/v46.jpg",
+  "sous_titres": "ville/srt/v46.srt",
+  "langues": {
+   "en": {
+    "titre": "DON'T READ THIS WORD 😭 #shorts",
+    "texte": "In this town, every time someone reads this word, one of them appears 💚 It eats socks. Only the left ones 🧦 And Enzo wrote it on the board…\n\nWant one at home? Write the word 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v46.en.srt"
+   }
+  }
+ },
+ {
   "id": "v25",
   "quand": "2027-01-08T10:00",
   "reseaux": [
