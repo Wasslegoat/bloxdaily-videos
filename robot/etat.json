@@ -3,5 +3,14 @@
   "youtube": "branché sur la chaîne BloxDaily",
   "instagram": "pas encore branché",
   "youtube_en": "refusé (401 : unauthorized_client Unauthorized)"
+ },
+ "v40": {
+  "youtube": {
+   "statut": "programmé le 02/01 à 10:00",
+   "lien": "https://youtu.be/mCEATc0GcKA",
+   "video": "mCEATc0GcKA",
+   "miniature": "à mettre",
+   "le": "01/01/2027 23:42"
+  }
  }
 }

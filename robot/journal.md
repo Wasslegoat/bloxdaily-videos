@@ -11,7 +11,7 @@ Dernier changement : 01/01/2027 à 23:42 (heure de Paris)
 
 | Date | Vidéo | YouTube | Instagram | YouTube anglais |
 |---|---|---|---|---|
-| 02/01 10:00 | Si tu avales ta salive, elle t'entend 👂😱 #shorts | à venir | non prévu | non prévu |
+| 02/01 10:00 | Si tu avales ta salive, elle t'entend 👂😱 #shorts | [programmé le 02/01 à 10:00](https://youtu.be/mCEATc0GcKA) | non prévu | non prévu |
 | 02/01 20:30 | SWIPE PAS 😭 #shorts | à venir | non prévu | non prévu |
 | 03/01 10:00 | SOURIS PAS 😐 (ça te vieillit) #shorts | à venir | non prévu | non prévu |
 | 03/01 20:30 | TOUT LE MONDE M'OUBLIE 😭 #shorts | à venir | non prévu | non prévu |
