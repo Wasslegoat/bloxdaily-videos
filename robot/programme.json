@@ -169,6 +169,25 @@
   "sous_titres": "ville/srt/v49_en.srt"
  },
  {
+  "id": "v46_en",
+  "quand": "2027-01-05T01:30",
+  "reseaux": [
+   "youtube_en"
+  ],
+  "titre": "DON'T READ THIS WORD 😭 #shorts",
+  "texte": "In this town, every time someone reads this word, one of them appears 💚 It eats socks. Only the left ones 🧦 And Enzo wrote it on the board…\n\nWant one at home? Write the word 👇\n\n#inthistown #story #storytime #animation",
+  "tags": [
+   "in this town",
+   "story",
+   "storytime",
+   "animation",
+   "funny story"
+  ],
+  "video": "ville/v46_en.mp4",
+  "miniature": "ville/miniatures/v46_en.jpg",
+  "sous_titres": "ville/srt/v46_en.srt"
+ },
+ {
   "id": "v47",
   "quand": "2027-01-05T10:00",
   "reseaux": [
