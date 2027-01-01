@@ -169,6 +169,31 @@
   "sous_titres": "ville/srt/v49_en.srt"
  },
  {
+  "id": "v47",
+  "quand": "2027-01-05T10:00",
+  "reseaux": [
+   "youtube"
+  ],
+  "titre": "LE PAPA QUE PERSONNE VEUT 💔 #shorts",
+  "texte": "Dans cette ville, les papas s'achètent au magasin. Y a le sportif, le riche, celui qui fait des crêpes 🥞 Et tout au fond… y en a un à -70 %, ramené 12 fois 🏷️\n\nSur l'étiquette de ton papa, y aurait écrit quoi ? 👇\n\n#danscetteville #histoire #storytime #animation",
+  "tags": [
+   "dans cette ville",
+   "histoire",
+   "storytime",
+   "animation"
+  ],
+  "video": "ville/v47.mp4",
+  "miniature": "ville/miniatures/v47.jpg",
+  "sous_titres": "ville/srt/v47.srt",
+  "langues": {
+   "en": {
+    "titre": "THE DAD NOBODY WANTS 💔 #shorts",
+    "texte": "In this town, you buy your dad at the store. The sporty one, the rich one, the pancake one 🥞 And way in the back… one at 70% off, returned 12 times 🏷️\n\nWhat would your dad's tag say? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v47.en.srt"
+   }
+  }
+ },
+ {
   "id": "v49",
   "quand": "2027-01-06T10:00",
   "reseaux": [
