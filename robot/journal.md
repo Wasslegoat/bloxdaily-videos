@@ -1,17 +1,19 @@
 # Journal du robot
 
-Dernier changement : 01/01/2027 à 17:21 (heure de Paris)
+Dernier changement : 01/01/2027 à 20:24 (heure de Paris)
 
 - YouTube : pas encore branché
 - Instagram : pas encore branché
-- Vidéos d'avance : 16, jusqu'au 14/01
+- Vidéos d'avance : 18, jusqu'au 14/01
 
 À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
 | Date | Vidéo | YouTube | Instagram |
 |---|---|---|---|
-| 02/01 10:00 | Dans cette ville, tout ce que tu dessines devient vrai ✏️ #shorts | à venir | non prévu |
-| 02/01 20:30 | Dans cette ville, tu vieillis seulement si on te le souhaite 🎂 #shorts | à venir | non prévu |
+| 02/01 10:00 | Si tu avales ta salive, elle t'entend 👂😱 #shorts | à venir | non prévu |
+| 02/01 20:30 | SWIPE PAS 😭 #shorts | à venir | non prévu |
+| 03/01 10:00 | SOURIS PAS 😐 (ça te vieillit) #shorts | à venir | non prévu |
+| 03/01 20:30 | TOUT LE MONDE M'OUBLIE 😭 #shorts | à venir | non prévu |
 | 08/01 10:00 | Dans cette ville, tu te recharges avec des câlins 🔋 #shorts | à venir | à venir |
 | 08/01 20:30 | Dans cette ville, « à table » te fait APPARAÎTRE à table 🍝 #shorts | à venir | à venir |
 | 09/01 10:00 | Dans cette ville, quand tu rigoles, tu DÉCOLLES 😂 #shorts | à venir | à venir |
