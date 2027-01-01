@@ -1,0 +1,84 @@
+1
+00:00:00,000 --> 00:00:02,010
+Je suis un PNJ. J'ai qu'une seule phrase.
+
+2
+00:00:02,200 --> 00:00:03,010
+T'as besoin d'aide ?
+
+3
+00:00:03,300 --> 00:00:05,120
+Voilà. C'est tout. Je peux rien dire d'autre.
+
+4
+00:00:05,200 --> 00:00:06,550
+Bonjour ! Une baguette ou deux ?
+
+5
+00:00:06,600 --> 00:00:07,410
+T'as besoin d'aide ?
+
+6
+00:00:07,700 --> 00:00:08,770
+Du coup, j'ai jamais de pain.
+
+7
+00:00:08,900 --> 00:00:10,700
+Bonne nuit, mon cœur. Je t'aime.
+
+8
+00:00:10,900 --> 00:00:12,150
+T'as besoin… d'aide ?
+
+9
+00:00:12,500 --> 00:00:14,110
+J'aurais tellement voulu dire autre chose.
+
+10
+00:00:14,500 --> 00:00:18,370
+Et puis, y a elle. L'héroïne. Elle sauve la ville tous les jours.
+
+11
+00:00:18,500 --> 00:00:21,460
+Ça fait trois ans qu'elle passe devant moi. Et qu'elle appuie sur passer.
+
+12
+00:00:21,700 --> 00:00:23,190
+Mais ce soir… elle courait pas.
+
+13
+00:00:23,400 --> 00:00:26,290
+Son épée était cassée. Et elle s'est assise… à côté de moi.
+
+14
+00:00:26,600 --> 00:00:28,380
+J'avais qu'une phrase. Alors je l'ai dite.
+
+15
+00:00:29,000 --> 00:00:29,700
+T'as besoin d'aide ?
+
+16
+00:00:30,300 --> 00:00:31,200
+Oui… s'il te plaît.
+
+17
+00:00:31,800 --> 00:00:33,100
+Trois ans que j'attendais ce mot-là.
+
+18
+00:00:33,400 --> 00:00:36,880
+Maintenant, on fait équipe. Elle tape. Et moi, je parle au dragon.
+
+19
+00:00:37,100 --> 00:00:37,780
+T'as besoin d'aide ?
+
+20
+00:00:38,200 --> 00:00:39,370
+Il a pleuré pendant deux heures.
+
+21
+00:00:39,700 --> 00:00:43,090
+Et toi ? Si t'avais qu'une seule phrase, pour toute la vie… ce serait quoi ?
+

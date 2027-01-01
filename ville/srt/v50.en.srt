@@ -1,0 +1,84 @@
+1
+00:00:00,000 --> 00:00:02,010
+I'm an *NPC*. I only have *one line*.
+
+2
+00:00:02,200 --> 00:00:03,010
+Do you need *help*?
+
+3
+00:00:03,300 --> 00:00:05,120
+That's it. That's all. I can't say *anything else*.
+
+4
+00:00:05,200 --> 00:00:06,550
+Hello! One baguette or *two*?
+
+5
+00:00:06,600 --> 00:00:07,410
+Do you need *help*?
+
+6
+00:00:07,700 --> 00:00:08,770
+So I never get *any bread*.
+
+7
+00:00:08,900 --> 00:00:10,700
+Good night, sweetheart. *I love you*.
+
+8
+00:00:10,900 --> 00:00:12,150
+Do you… need *help*?
+
+9
+00:00:12,500 --> 00:00:14,110
+I wanted so badly to say *something else*.
+
+10
+00:00:14,500 --> 00:00:18,370
+And then there's her. *The hero*. She saves the town every day.
+
+11
+00:00:18,500 --> 00:00:21,460
+For three years, she's walked right past me. And *pressed skip*.
+
+12
+00:00:21,700 --> 00:00:23,190
+But tonight… she *wasn't running*.
+
+13
+00:00:23,400 --> 00:00:26,290
+Her sword was broken. And she sat down… *next to me*.
+
+14
+00:00:26,600 --> 00:00:28,380
+I only had one line. So *I said it*.
+
+15
+00:00:29,000 --> 00:00:29,700
+Do you need *help*?
+
+16
+00:00:30,300 --> 00:00:31,200
+Yes… *please*.
+
+17
+00:00:31,800 --> 00:00:33,100
+Three years I'd been waiting for *that word*.
+
+18
+00:00:33,400 --> 00:00:36,880
+Now we're a team. She fights. And *I talk to the dragon*.
+
+19
+00:00:37,100 --> 00:00:37,780
+Do you need *help*?
+
+20
+00:00:38,200 --> 00:00:39,370
+He cried *for two hours*.
+
+21
+00:00:39,700 --> 00:00:43,090
+And you? If you only had one line, for your whole life… *what would it be*?
+

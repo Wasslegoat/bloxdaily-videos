@@ -269,6 +269,31 @@
   }
  },
  {
+  "id": "v50",
+  "quand": "2027-01-07T10:00",
+  "reseaux": [
+   "youtube"
+  ],
+  "titre": "JE SUIS UN PNJ 😭 (j'ai qu'une phrase) #shorts",
+  "texte": "Je suis un PNJ. J'ai qu'une seule phrase : « T'as besoin d'aide ? » 🗨️ À la boulangerie, au lit, partout. Et ça fait 3 ans que l'héroïne appuie sur PASSER ⏩\n\nSi t'avais qu'une seule phrase pour toute la vie, ce serait laquelle ? 👇\n\n#danscetteville #histoire #storytime #animation",
+  "tags": [
+   "dans cette ville",
+   "histoire",
+   "storytime",
+   "animation"
+  ],
+  "video": "ville/v50.mp4",
+  "miniature": "ville/miniatures/v50.jpg",
+  "sous_titres": "ville/srt/v50.srt",
+  "langues": {
+   "en": {
+    "titre": "I'M AN NPC 😭 (I only have one line) #shorts",
+    "texte": "I'm an NPC. I only have one line: \"Do you need help?\" 🗨️ At the bakery, in bed, everywhere. And for 3 years, the hero has been pressing SKIP ⏩\n\nIf you only had one line for your whole life, what would it be? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v50.en.srt"
+   }
+  }
+ },
+ {
   "id": "v25",
   "quand": "2027-01-08T10:00",
   "reseaux": [
