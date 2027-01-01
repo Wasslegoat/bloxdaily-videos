@@ -257,6 +257,25 @@
   "sous_titres": "ville/srt/v44_en.srt"
  },
  {
+  "id": "v48_en",
+  "quand": "2027-01-06T01:30",
+  "reseaux": [
+   "youtube_en"
+  ],
+  "titre": "I ATE THE MOON 😭 #shorts",
+  "texte": "I ate the moon 🌕 It smelled like cheese. Now my belly glows, dogs howl at me and the sea follows me everywhere. Even to the bathroom 🌊\n\nLook out your window: can you see the moon? YES or NO 👇\n\n#inthistown #story #storytime #animation",
+  "tags": [
+   "in this town",
+   "story",
+   "storytime",
+   "animation",
+   "funny story"
+  ],
+  "video": "ville/v48_en.mp4",
+  "miniature": "ville/miniatures/v48_en.jpg",
+  "sous_titres": "ville/srt/v48_en.srt"
+ },
+ {
   "id": "v49",
   "quand": "2027-01-06T10:00",
   "reseaux": [
