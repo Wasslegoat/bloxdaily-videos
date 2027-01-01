@@ -1,0 +1,279 @@
+"""Robot BloxDaily : programme les vidéos sur YouTube et publie les Reels sur Instagram, sans application tierce.
+
+programme.json = ce qui doit sortir ; etat.json = ce qui est fait ; journal.md = la même chose, à lire.
+Les clés viennent des secrets du dépôt GitHub. Elles ne sont jamais affichées ni enregistrées.
+"""
+import json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ICI = Path(__file__).resolve().parent
+PARIS = ZoneInfo("Europe/Paris")
+OAUTH = os.environ.get("ROBOT_OAUTH", "https://oauth2.googleapis.com/token")
+YT = os.environ.get("ROBOT_YT", "https://www.googleapis.com")
+IG = os.environ.get("ROBOT_IG", "https://graph.instagram.com")
+FICHIERS = os.environ.get("ROBOT_FICHIERS", "https://raw.githubusercontent.com/Wasslegoat/bloxdaily-videos/main")
+PAUSE = float(os.environ.get("ROBOT_PAUSE", "15"))
+CHAINE, COMPTE = "UCJJcIKvYoEs05HFdgs5bVxQ", "bloxdaily_official"  # garde-fou : jamais sur un autre compte
+AVANCE_YT, PAR_PASSAGE = timedelta(days=14), 12
+ATTENTE_IG, RETARD_MAX = timedelta(minutes=80), timedelta(hours=6)
+
+prog = json.loads((ICI / "programme.json").read_text())
+etat = json.loads((ICI / "etat.json").read_text()) if (ICI / "etat.json").exists() else {}
+erreurs = []
+
+
+class Refus(Exception):
+    pass
+
+
+def maintenant():
+    return datetime.now(timezone.utc)
+
+
+def heure(v):
+    return datetime.fromisoformat(v["quand"]).replace(tzinfo=PARIS)
+
+
+def appel(url, donnees=None, entetes=None, methode=None, delai=120):
+    """Renvoie (en-têtes, réponse). En cas d'erreur, ne garde que le message du service, jamais l'adresse appelée."""
+    r = urllib.request.Request(url, data=donnees, headers=entetes or {}, method=methode)
+    try:
+        with urllib.request.urlopen(r, timeout=delai) as rep:
+            corps = rep.read()
+            return rep.headers, json.loads(corps) if corps.strip().startswith((b"{", b"[")) else {}
+    except urllib.error.HTTPError as e:
+        corps = e.read().decode("utf-8", "replace")
+        try:
+            m = json.loads(corps).get("error")
+            m = (m.get("error_user_msg") or m.get("message")) if isinstance(m, dict) else f"{m} {json.loads(corps).get('error_description', '')}"
+        except ValueError:
+            m = corps[:200]
+        raise Refus(f"{e.code} : {m}") from None
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        raise Refus(f"connexion impossible ({type(e).__name__})") from None
+
+
+def simple(t):
+    """Texte réduit à ses lettres et chiffres, pour reconnaître une vidéo déjà en ligne."""
+    t = unicodedata.normalize("NFKD", re.sub(r"#\w+", "", t or "").lower())
+    return re.sub(r"[^a-z0-9]", "", t)
+
+
+def note(v, reseau, **infos):
+    etat.setdefault(v["id"], {})[reseau] = {**etat.get(v["id"], {}).get(reseau, {}), **infos, "le": datetime.now(PARIS).strftime("%d/%m/%Y %H:%M")}
+    print(f"{v['id']} {reseau} : {infos.get('statut') or infos}", flush=True)
+    sauve()
+
+
+def sauve():
+    (ICI / "etat.json").write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n")
+    lignes = ["# Journal du robot", "", f"Dernier changement : {datetime.now(PARIS):%d/%m/%Y à %H:%M} (heure de Paris)", ""]
+    for nom, cle in (("YouTube", "youtube"), ("Instagram", "instagram")):
+        lignes.append(f"- {nom} : {etat.get('connexions', {}).get(cle, 'pas encore branché')}")
+    lignes += ["", "| Date | Vidéo | YouTube | Instagram |", "|---|---|---|---|"]
+    for v in sorted(prog, key=heure):
+        c = []
+        for r in ("youtube", "instagram"):
+            e = etat.get(v["id"], {}).get(r, {})
+            c.append("non prévu" if r not in v["reseaux"] else (f"[{e['statut']}]({e['lien']})" if e.get("lien") else e.get("statut", "à venir")))
+        lignes.append(f"| {heure(v):%d/%m %H:%M} | {v['titre'].replace('|', '/')} | {c[0]} | {c[1]} |")
+    (ICI / "journal.md").write_text("\n".join(lignes) + "\n")
+    if os.environ.get("ROBOT_GIT") != "1":
+        return
+    g = lambda *a: subprocess.run(["git", "-C", str(ICI.parent), *a], capture_output=True, text=True)
+    g("add", "robot/etat.json", "robot/journal.md")
+    if g("diff", "--cached", "--quiet").returncode == 0:
+        return
+    g("-c", "user.name=robot-bloxdaily", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-qm", "Robot : mise à jour du journal")
+    for i in range(5):
+        if g("push", "-q", "origin", "HEAD:main").returncode == 0:
+            return
+        g("pull", "-q", "--rebase", "origin", "main")
+        time.sleep(2 * i)
+    erreurs.append("le journal n'a pas pu être enregistré")
+
+
+def connexion(reseau, texte):
+    if etat.get("connexions", {}).get(reseau) != texte:
+        etat.setdefault("connexions", {})[reseau] = texte
+        sauve()
+    print(f"{reseau} : {texte}", flush=True)
+
+
+# ---------- YouTube ----------
+class YouTube:
+    def __init__(self):
+        cles = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}
+        manque = [k for k, x in cles.items() if not x]
+        self.pret = False
+        if manque:
+            return connexion("youtube", "pas encore branché" + ("" if len(manque) == 3 else f" (il manque {', '.join(manque)})"))
+        try:
+            _, r = appel(OAUTH, urllib.parse.urlencode({"client_id": cles["YT_CLIENT_ID"], "client_secret": cles["YT_CLIENT_SECRET"], "refresh_token": cles["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode())
+            self.auth = {"Authorization": "Bearer " + r["access_token"]}
+            c = self.lit("channels", part="snippet", mine="true").get("items", [])
+            if not c or c[0]["id"] != CHAINE:
+                raise Refus("ce n'est pas la chaîne BloxDaily, rien n'est publié")
+            self.titres = {simple(i["snippet"]["title"]): i["snippet"]["resourceId"]["videoId"] for i in self.lit("playlistItems", part="snippet", playlistId="UU" + CHAINE[2:], maxResults="50").get("items", [])}
+            self.pret = True
+            connexion("youtube", f"branché sur la chaîne {c[0]['snippet']['title']}")
+        except Refus as e:
+            erreurs.append(f"YouTube : {e}")
+            connexion("youtube", f"refusé ({e})")
+
+    def lit(self, quoi, **p):
+        return appel(f"{YT}/youtube/v3/{quoi}?{urllib.parse.urlencode(p)}", entetes=self.auth)[1]
+
+    def passe(self, horizon, maxi):
+        if not self.pret:
+            return
+        for v in sorted(prog, key=heure):
+            reste = heure(v) - maintenant()
+            if "youtube" not in v["reseaux"] or etat.get(v["id"], {}).get("youtube", {}).get("statut") or reste > horizon or maxi <= 0:
+                continue
+            deja = self.titres.get(simple(v["titre"]))
+            if deja:
+                note(v, "youtube", statut="déjà sur la chaîne", lien=f"https://youtu.be/{deja}", miniature="non touchée")
+            elif reste < -RETARD_MAX:
+                note(v, "youtube", statut="raté (trop tard, pas publié)")
+                erreurs.append(f"{v['id']} : raté sur YouTube")
+            else:
+                maxi -= 1
+                try:
+                    self.envoie(v, reste)
+                except Refus as e:
+                    erreurs.append(f"{v['id']} YouTube : {e}")
+                    print(f"{v['id']} youtube : échec, nouvel essai au prochain passage ({e})", flush=True)
+
+    def envoie(self, v, reste):
+        video = appel_fichier(v["video"])
+        statut = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "privacyStatus": "public"}
+        prog_ = reste > timedelta(minutes=10)
+        if prog_:
+            statut |= {"privacyStatus": "private", "publishAt": heure(v).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        infos = {"snippet": {"title": v["titre"], "description": v["texte"], "tags": v["tags"], "categoryId": "24", "defaultLanguage": "fr", "defaultAudioLanguage": "fr"}, "status": statut}
+        h, _ = appel(f"{YT}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(infos).encode(),
+                     {**self.auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(video))})
+        _, r = appel(h["Location"], video, {**self.auth, "Content-Type": "video/mp4"}, "PUT", 900)
+        self.titres[simple(v["titre"])] = r["id"]
+        note(v, "youtube", statut=f"programmé le {heure(v):%d/%m à %H:%M}" if prog_ else "publié", lien=f"https://youtu.be/{r['id']}", video=r["id"], miniature="à mettre")
+
+    def miniatures(self, duree):
+        """YouTube n'accepte la miniature d'un Short qu'une fois la vidéo traitée."""
+        fin = time.time() + duree
+        while self.pret:
+            reste = [v for v in prog if etat.get(v["id"], {}).get("youtube", {}).get("miniature") == "à mettre"]
+            if not reste:
+                return
+            try:
+                ids = ",".join(etat[v["id"]]["youtube"]["video"] for v in reste[:50])
+                fini = {i["id"] for i in self.lit("videos", part="processingDetails", id=ids).get("items", []) if i.get("processingDetails", {}).get("processingStatus") == "succeeded"}
+            except Refus as e:
+                return erreurs.append(f"miniatures : {e}")
+            for v in reste:
+                vid = etat[v["id"]]["youtube"]["video"]
+                if vid in fini:
+                    try:
+                        appel(f"{YT}/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media", appel_fichier(v["miniature"]), {**self.auth, "Content-Type": "image/jpeg"}, "POST")
+                        note(v, "youtube", miniature="mise")
+                    except Refus as e:
+                        note(v, "youtube", miniature="refusée")
+                        erreurs.append(f"{v['id']} miniature : {e}")
+            if time.time() > fin:
+                return
+            time.sleep(PAUSE)
+
+
+def appel_fichier(chemin):
+    try:
+        with urllib.request.urlopen(f"{FICHIERS}/{chemin}", timeout=300) as r:
+            return r.read()
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        raise Refus(f"fichier {chemin} introuvable ({getattr(e, 'code', type(e).__name__)})") from None
+
+
+# ---------- Instagram ----------
+class Instagram:
+    def __init__(self):
+        self.jeton, self.pret = os.environ.get("IG_TOKEN", "").strip(), False
+        if not self.jeton:
+            return connexion("instagram", "pas encore branché")
+        try:
+            moi = self.lit("me", fields="user_id,username")
+            if moi.get("username") != COMPTE:
+                raise Refus(f"ce n'est pas le compte {COMPTE}, rien n'est publié")
+            self.id, self.pret = moi["user_id"], True
+            connexion("instagram", f"branché sur le compte {moi['username']}")
+        except Refus as e:
+            erreurs.append(f"Instagram : {e}")
+            connexion("instagram", f"refusé ({e})")
+
+    def lit(self, quoi, **p):
+        return appel(f"{IG}/{quoi}?{urllib.parse.urlencode({**p, 'access_token': self.jeton})}")[1]
+
+    def ecrit(self, quoi, **p):
+        return appel(f"{IG}/{quoi}", urllib.parse.urlencode({**p, "access_token": self.jeton}).encode())[1]
+
+    def prepare(self, v):
+        """Instagram va chercher la vidéo et la prépare. Rien n'est encore visible."""
+        c = self.ecrit(f"{self.id}/media", media_type="REELS", video_url=f"{FICHIERS}/{v['video']}", cover_url=f"{FICHIERS}/{v['miniature']}",
+                       caption=v["texte"], share_to_feed="true", is_ai_generated="true")["id"]
+        for _ in range(60):
+            s = self.lit(c, fields="status_code,status")
+            if s.get("status_code") == "FINISHED":
+                return c
+            if s.get("status_code") in ("ERROR", "EXPIRED"):
+                raise Refus(f"vidéo refusée par Instagram ({s.get('status')})")
+            time.sleep(PAUSE)
+        raise Refus("Instagram met trop de temps à préparer la vidéo")
+
+    def essai(self):
+        """Une seule fois après le branchement : prépare une vidéo sans la publier, pour voir si tout passe."""
+        a_venir = [v for v in prog if "instagram" in v["reseaux"]]
+        if self.pret and a_venir and "essai_instagram" not in etat.get("connexions", {}):
+            try:
+                self.prepare(a_venir[0])
+                connexion("essai_instagram", "réussi")
+            except Refus as e:
+                erreurs.append(f"essai Instagram : {e}")
+                connexion("essai_instagram", f"raté ({e})")
+
+    def passe(self):
+        if not self.pret:
+            return
+        for v in sorted(prog, key=heure):
+            reste = heure(v) - maintenant()
+            if "instagram" not in v["reseaux"] or etat.get(v["id"], {}).get("instagram", {}).get("statut") or reste > ATTENTE_IG:
+                continue
+            if reste < -RETARD_MAX:
+                note(v, "instagram", statut="raté (trop tard, pas publié)")
+                erreurs.append(f"{v['id']} : raté sur Instagram")
+                continue
+            try:
+                for m in self.lit("me/media", fields="caption,permalink", limit="30").get("data", []):
+                    if simple(m.get("caption"))[:60] == simple(v["texte"])[:60]:
+                        note(v, "instagram", statut="déjà sur le compte", lien=m["permalink"])
+                        break
+                else:
+                    c = self.prepare(v)
+                    time.sleep(max(0, (heure(v) - maintenant()).total_seconds()))
+                    m = self.ecrit(f"{self.id}/media_publish", creation_id=c)["id"]
+                    note(v, "instagram", statut="publié")
+                    note(v, "instagram", lien=self.lit(m, fields="permalink").get("permalink"))
+            except Refus as e:
+                erreurs.append(f"{v['id']} Instagram : {e}")
+                print(f"{v['id']} instagram : {e}", flush=True)
+
+
+if __name__ == "__main__":
+    yt, ig = YouTube(), Instagram()
+    yt.passe(timedelta(hours=3), PAR_PASSAGE)  # le plus urgent d'abord
+    ig.passe()
+    ig.essai()
+    yt.passe(AVANCE_YT, PAR_PASSAGE)
+    yt.miniatures(600)
+    if erreurs:
+        sys.exit("À regarder :\n- " + "\n- ".join(erreurs))  # GitHub prévient alors le propriétaire par e-mail
+    print("Tout est bon.")

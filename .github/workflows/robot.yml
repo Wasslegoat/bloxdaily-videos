@@ -1,0 +1,31 @@
+name: Robot BloxDaily
+on:
+  schedule: # heures UTC : avant 10 h et 20 h 30 à Paris, été comme hiver, avec des passages de secours
+    - cron: "17 7,8,9,10,17,18,19,20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["robot/programme.json", "robot/robot.py", ".github/workflows/robot.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: robot
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: robot
+      - run: python3 robot/robot.py
+        env:
+          ROBOT_GIT: "1"
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
