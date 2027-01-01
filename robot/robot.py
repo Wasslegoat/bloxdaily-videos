@@ -13,7 +13,8 @@ ICI = Path(__file__).resolve().parent
 PARIS = ZoneInfo("Europe/Paris")
 OAUTH = os.environ.get("ROBOT_OAUTH", "https://oauth2.googleapis.com/token")
 YT = os.environ.get("ROBOT_YT", "https://www.googleapis.com")
-IG = os.environ.get("ROBOT_IG", "https://graph.instagram.com")
+IG = os.environ.get("ROBOT_IG", "https://graph.instagram.com")  # ancien branchement, encore valable
+IG_NEUF = os.environ.get("ROBOT_IG_NEUF", "https://graph.facebook.com/v27.0")  # « Unified login », le seul ouvert aux nouvelles applications
 FICHIERS = os.environ.get("ROBOT_FICHIERS", "https://raw.githubusercontent.com/Wasslegoat/bloxdaily-videos/main")
 PAUSE = float(os.environ.get("ROBOT_PAUSE", "15"))
 CHAINE, COMPTE = "UCJJcIKvYoEs05HFdgs5bVxQ", "bloxdaily_official"  # garde-fou : jamais sur un autre compte
@@ -299,24 +300,37 @@ def appel_fichier(chemin):
 # ---------- Instagram ----------
 class Instagram:
     def __init__(self):
-        self.jeton, self.pret = os.environ.get("IG_TOKEN", "").strip(), False
+        brut = re.sub(r"[\s\"'«»]", "", os.environ.get("IG_TOKEN", ""))
+        self.jeton, self.pret = re.sub(r"^.*access_token=", "", brut, flags=re.I).split("&")[0], False
         if not self.jeton:
             return connexion("instagram", "pas encore branché")
+        self.hote = IG if self.jeton.startswith("IG") else IG_NEUF
         try:
-            moi = self.lit("me", fields="user_id,username")
-            if moi.get("username") != COMPTE:
-                raise Refus(f"ce n'est pas le compte {COMPTE}, rien n'est publié")
-            self.id, self.pret = moi["user_id"], True
+            vu = "l'App secret" if re.fullmatch(r"[0-9a-f]{32}", self.jeton) else "juste un numéro" if self.jeton.isdigit() else "une adresse" if self.jeton.startswith("http") else ""
+            if vu:
+                raise Refus(f"IG_TOKEN n'a pas la bonne forme (là, on dirait {vu}) : il faut le long texte donné par « Generate token »")
+            comptes = self.comptes()
+            moi = next((c for c in comptes if c.get("username") == COMPTE), None)
+            if not moi:
+                raise Refus(f"ce token n'ouvre pas le compte {COMPTE}, rien n'est publié" + (f" (il ouvre {', '.join(str(c.get('username')) for c in comptes)})" if comptes else " : au moment de la connexion, il faut cocher ce compte"))
+            self.id, self.pret = moi["id"], True
             connexion("instagram", f"branché sur le compte {moi['username']}")
         except Refus as e:
             erreurs.append(f"Instagram : {e}")
             connexion("instagram", f"refusé ({e})")
 
+    def comptes(self):
+        """Les comptes Instagram que ce token ouvre : [{id, username}]."""
+        if self.hote == IG:
+            moi = self.lit("me", fields="user_id,username")
+            return [{"id": moi["user_id"], "username": moi.get("username")}]
+        return self.lit("me/assigned_instagram_accounts", fields="id,username").get("data", [])
+
     def lit(self, quoi, **p):
-        return appel(f"{IG}/{quoi}?{urllib.parse.urlencode({**p, 'access_token': self.jeton})}")[1]
+        return appel(f"{self.hote}/{quoi}?{urllib.parse.urlencode({**p, 'access_token': self.jeton})}")[1]
 
     def ecrit(self, quoi, **p):
-        return appel(f"{IG}/{quoi}", urllib.parse.urlencode({**p, "access_token": self.jeton}).encode())[1]
+        return appel(f"{self.hote}/{quoi}", urllib.parse.urlencode({**p, "access_token": self.jeton}).encode())[1]
 
     def prepare(self, v):
         """Instagram va chercher la vidéo et la prépare. Rien n'est encore visible."""
@@ -354,7 +368,7 @@ class Instagram:
                 erreurs.append(f"{v['id']} : raté sur Instagram")
                 continue
             try:
-                for m in self.lit("me/media", fields="caption,permalink", limit="30").get("data", []):
+                for m in self.lit(f"{self.id}/media", fields="caption,permalink", limit="30").get("data", []):
                     if simple(m.get("caption"))[:60] == simple(v["texte"])[:60]:
                         note(v, "instagram", statut="déjà sur le compte", lien=m["permalink"])
                         break
