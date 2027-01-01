@@ -17,6 +17,7 @@ IG = os.environ.get("ROBOT_IG", "https://graph.instagram.com")
 FICHIERS = os.environ.get("ROBOT_FICHIERS", "https://raw.githubusercontent.com/Wasslegoat/bloxdaily-videos/main")
 PAUSE = float(os.environ.get("ROBOT_PAUSE", "15"))
 CHAINE, COMPTE = "UCJJcIKvYoEs05HFdgs5bVxQ", "bloxdaily_official"  # garde-fou : jamais sur un autre compte
+CHAINE_EN = os.environ.get("ROBOT_CHAINE_EN", "")  # chaîne anglaise : à remplir quand elle existe ; vide = rien n'y part
 AVANCE_YT, PAR_PASSAGE = timedelta(days=14), 12
 ATTENTE_IG, RETARD_MAX = timedelta(minutes=80), timedelta(hours=6)
 
@@ -71,18 +72,21 @@ def note(v, reseau, **infos):
 def sauve(message="Robot : mise à jour du journal"):
     (ICI / "etat.json").write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n")
     lignes = ["# Journal du robot", "", f"Dernier changement : {datetime.now(PARIS):%d/%m/%Y à %H:%M} (heure de Paris)", ""]
-    for nom, cle in (("YouTube", "youtube"), ("Instagram", "instagram")):
+    R = [("YouTube", "youtube"), ("Instagram", "instagram")]
+    if any("youtube_en" in v["reseaux"] for v in prog) or "trouvée" in etat.get("connexions", {}).get("youtube_en", ""):
+        R.append(("YouTube anglais", "youtube_en"))
+    for nom, cle in R:
         lignes.append(f"- {nom} : {etat.get('connexions', {}).get(cle, 'pas encore branché')}")
     avance = [v for v in prog if heure(v) > maintenant()]
     lignes.append(f"- Vidéos d'avance : {len(avance)}" + (f", jusqu'au {max(map(heure, avance)):%d/%m}" if avance else ""))
     lignes += ["", "À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md)."]
-    lignes += ["", "| Date | Vidéo | YouTube | Instagram |", "|---|---|---|---|"]
+    lignes += ["", "| Date | Vidéo | " + " | ".join(n for n, _ in R) + " |", "|---|---|" + "---|" * len(R)]
     for v in sorted(prog, key=heure):
         c = []
-        for r in ("youtube", "instagram"):
+        for _, r in R:
             e = etat.get(v["id"], {}).get(r, {})
             c.append("non prévu" if r not in v["reseaux"] else (f"[{e['statut']}]({e['lien']})" if e.get("lien") else e.get("statut", "à venir")))
-        lignes.append(f"| {heure(v):%d/%m %H:%M} | {v['titre'].replace('|', '/')} | {c[0]} | {c[1]} |")
+        lignes.append(f"| {heure(v):%d/%m %H:%M} | {v['titre'].replace('|', '/')} | {' | '.join(c)} |")
     (ICI / "journal.md").write_text("\n".join(lignes) + "\n")
     if os.environ.get("ROBOT_GIT") != "1":
         return
@@ -108,24 +112,29 @@ def connexion(reseau, texte):
 
 # ---------- YouTube ----------
 class YouTube:
-    def __init__(self):
-        cles = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}
+    def __init__(self, reseau="youtube", jeton="YT_REFRESH_TOKEN", chaine=CHAINE, langue="fr"):
+        self.reseau, self.chaine, self.langue = reseau, chaine, langue
+        cles = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", jeton)}
         manque = [k for k, x in cles.items() if not x]
         self.pret = False
+        if manque and reseau != "youtube":
+            return  # la chaîne anglaise est facultative : rien à signaler
         if manque:
             return connexion("youtube", "pas encore branché" + ("" if len(manque) == 3 else f" (il manque {', '.join(manque)})"))
         try:
-            _, r = appel(OAUTH, urllib.parse.urlencode({"client_id": cles["YT_CLIENT_ID"], "client_secret": cles["YT_CLIENT_SECRET"], "refresh_token": cles["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode())
+            _, r = appel(OAUTH, urllib.parse.urlencode({"client_id": cles["YT_CLIENT_ID"], "client_secret": cles["YT_CLIENT_SECRET"], "refresh_token": cles[jeton], "grant_type": "refresh_token"}).encode())
             self.auth = {"Authorization": "Bearer " + r["access_token"]}
             c = self.lit("channels", part="snippet", mine="true").get("items", [])
-            if not c or c[0]["id"] != CHAINE:
+            if c and not chaine:
+                return connexion(reseau, f"chaîne trouvée : {c[0]['snippet']['title']} ({c[0]['id']}), à confirmer avant d'y publier")
+            if not c or c[0]["id"] != chaine:
                 raise Refus("ce n'est pas la chaîne BloxDaily, rien n'est publié")
-            self.titres = {simple(i["snippet"]["title"]): i["snippet"]["resourceId"]["videoId"] for i in self.lit("playlistItems", part="snippet", playlistId="UU" + CHAINE[2:], maxResults="50").get("items", [])}
+            self.titres = {simple(i["snippet"]["title"]): i["snippet"]["resourceId"]["videoId"] for i in self.lit("playlistItems", part="snippet", playlistId="UU" + chaine[2:], maxResults="50").get("items", [])}
             self.pret = True
-            connexion("youtube", f"branché sur la chaîne {c[0]['snippet']['title']}")
+            connexion(reseau, f"branché sur la chaîne {c[0]['snippet']['title']}")
         except Refus as e:
-            erreurs.append(f"YouTube : {e}")
-            connexion("youtube", f"refusé ({e})")
+            erreurs.append(f"{reseau} : {e}")
+            connexion(reseau, f"refusé ({e})")
 
     def lit(self, quoi, **p):
         return appel(f"{YT}/youtube/v3/{quoi}?{urllib.parse.urlencode(p)}", entetes=self.auth)[1]
@@ -135,21 +144,21 @@ class YouTube:
             return
         for v in sorted(prog, key=heure):
             reste = heure(v) - maintenant()
-            if "youtube" not in v["reseaux"] or etat.get(v["id"], {}).get("youtube", {}).get("statut") or reste > horizon or maxi <= 0:
+            if self.reseau not in v["reseaux"] or etat.get(v["id"], {}).get(self.reseau, {}).get("statut") or reste > horizon or maxi <= 0:
                 continue
             deja = self.titres.get(simple(v["titre"]))
             if deja:
-                note(v, "youtube", statut="déjà sur la chaîne", lien=f"https://youtu.be/{deja}", video=deja, miniature="non touchée")
+                note(v, self.reseau, statut="déjà sur la chaîne", lien=f"https://youtu.be/{deja}", video=deja, miniature="non touchée")
             elif reste < -RETARD_MAX:
-                note(v, "youtube", statut="raté (trop tard, pas publié)")
-                erreurs.append(f"{v['id']} : raté sur YouTube")
+                note(v, self.reseau, statut="raté (trop tard, pas publié)")
+                erreurs.append(f"{v['id']} : raté sur {self.reseau}")
             else:
                 maxi -= 1
                 try:
                     self.envoie(v, reste)
                 except Refus as e:
-                    erreurs.append(f"{v['id']} YouTube : {e}")
-                    print(f"{v['id']} youtube : échec, nouvel essai au prochain passage ({e})", flush=True)
+                    erreurs.append(f"{v['id']} {self.reseau} : {e}")
+                    print(f"{v['id']} {self.reseau} : échec, nouvel essai au prochain passage ({e})", flush=True)
 
     def envoie(self, v, reste):
         video = appel_fichier(v["video"])
@@ -159,50 +168,58 @@ class YouTube:
         prog_ = reste > timedelta(minutes=10)
         if prog_:
             statut |= {"privacyStatus": "private", "publishAt": heure(v).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-        infos = {"snippet": {"title": v["titre"], "description": v["texte"], "tags": v["tags"], "categoryId": "24", "defaultLanguage": "fr", "defaultAudioLanguage": "fr"}, "status": statut}
-        h, _ = appel(f"{YT}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(infos).encode(),
+        infos = {"snippet": {"title": v["titre"], "description": v["texte"], "tags": v["tags"], "categoryId": "24", "defaultLanguage": self.langue, "defaultAudioLanguage": self.langue}, "status": statut}
+        L = {k: x for k, x in v.get("langues", {}).items() if k != self.langue and x.get("titre")}
+        if L:  # le titre et le texte s'affichent dans la langue du spectateur
+            infos["localizations"] = {self.langue: {"title": v["titre"], "description": v["texte"]}, **{k: {"title": x["titre"], "description": x["texte"]} for k, x in L.items()}}
+        h, _ = appel(f"{YT}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status{',localizations' if L else ''}", json.dumps(infos).encode(),
                      {**self.auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(video))})
         _, r = appel(h["Location"], video, {**self.auth, "Content-Type": "video/mp4"}, "PUT", 900)
         self.titres[simple(v["titre"])] = r["id"]
-        note(v, "youtube", statut=f"programmé le {heure(v):%d/%m à %H:%M}" if prog_ else "publié", lien=f"https://youtu.be/{r['id']}", video=r["id"], miniature="à mettre")
+        note(v, self.reseau, statut=f"programmé le {heure(v):%d/%m à %H:%M}" if prog_ else "publié", lien=f"https://youtu.be/{r['id']}", video=r["id"], miniature="à mettre")
 
     def miniatures(self, duree):
         """YouTube n'accepte la miniature d'un Short qu'une fois la vidéo traitée."""
         fin = time.time() + duree
         while self.pret:
-            reste = [v for v in prog if etat.get(v["id"], {}).get("youtube", {}).get("miniature") == "à mettre"]
+            reste = [v for v in prog if etat.get(v["id"], {}).get(self.reseau, {}).get("miniature") == "à mettre"]
             if not reste:
                 return
             try:
-                ids = ",".join(etat[v["id"]]["youtube"]["video"] for v in reste[:50])
+                ids = ",".join(etat[v["id"]][self.reseau]["video"] for v in reste[:50])
                 fini = {i["id"] for i in self.lit("videos", part="processingDetails", id=ids).get("items", []) if i.get("processingDetails", {}).get("processingStatus") == "succeeded"}
             except Refus as e:
                 return erreurs.append(f"miniatures : {e}")
             for v in reste:
-                vid = etat[v["id"]]["youtube"]["video"]
+                vid = etat[v["id"]][self.reseau]["video"]
                 if vid in fini:
                     try:
                         appel(f"{YT}/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media", appel_fichier(v["miniature"]), {**self.auth, "Content-Type": "image/jpeg"}, "POST")
-                        note(v, "youtube", miniature="mise")
+                        note(v, self.reseau, miniature="mise")
                     except Refus as e:
-                        note(v, "youtube", miniature="refusée")
+                        note(v, self.reseau, miniature="refusée")
                         erreurs.append(f"{v['id']} miniature : {e}")
-                    if v.get("sous_titres"):
-                        self.sous_titres(v, vid)
+                    self.sous_titres(v, vid)
             if time.time() > fin:
                 return
             time.sleep(PAUSE)
 
 
     def sous_titres(self, v, vid):
-        """Sous-titres français exacts : YouTube traduit mieux à partir d'eux. Un refus n'est pas grave."""
-        try:
-            infos = json.dumps({"snippet": {"videoId": vid, "language": "fr", "name": "Français"}}).encode()
-            corps = b"--bd\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + infos + b"\r\n--bd\r\nContent-Type: application/octet-stream\r\n\r\n" + appel_fichier(v["sous_titres"]) + b"\r\n--bd--"
-            appel(f"{YT}/upload/youtube/v3/captions?uploadType=multipart&part=snippet", corps, {**self.auth, "Content-Type": "multipart/related; boundary=bd"})
-            note(v, "youtube", sous_titres="mis")
-        except Refus as e:
-            print(f"{v['id']} sous-titres : {e}", flush=True)
+        """Sous-titres exacts, dans chaque langue prête : YouTube traduit mieux à partir d'eux. Un refus n'est pas grave."""
+        mis = []
+        for code, chemin in [(self.langue, v.get("sous_titres"))] + [(k, x.get("sous_titres")) for k, x in v.get("langues", {}).items() if k != self.langue]:
+            if not chemin:
+                continue
+            try:
+                infos = json.dumps({"snippet": {"videoId": vid, "language": code, "name": {"fr": "Français", "en": "English"}.get(code, code)}}).encode()
+                corps = b"--bd\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + infos + b"\r\n--bd\r\nContent-Type: application/octet-stream\r\n\r\n" + appel_fichier(chemin) + b"\r\n--bd--"
+                appel(f"{YT}/upload/youtube/v3/captions?uploadType=multipart&part=snippet", corps, {**self.auth, "Content-Type": "multipart/related; boundary=bd"})
+                mis.append(code)
+            except Refus as e:
+                print(f"{v['id']} sous-titres {code} : {e}", flush=True)
+        if mis:
+            note(v, self.reseau, sous_titres="mis" if mis == [self.langue] else "mis (" + ", ".join(mis) + ")")
 
 
 def appel_fichier(chemin):
@@ -287,12 +304,15 @@ class Instagram:
 
 
 if __name__ == "__main__":
-    yt, ig = YouTube(), Instagram()
+    yt, en, ig = YouTube(), YouTube("youtube_en", "YT_REFRESH_TOKEN_EN", CHAINE_EN, "en"), Instagram()
     yt.passe(timedelta(hours=3), PAR_PASSAGE)  # le plus urgent d'abord
+    en.passe(timedelta(hours=3), PAR_PASSAGE)
     ig.passe()
     ig.essai()
     yt.passe(AVANCE_YT, PAR_PASSAGE)
+    en.passe(AVANCE_YT, PAR_PASSAGE)
     yt.miniatures(600)
+    en.miniatures(600)
     try:
         import cerveau
         cerveau.Cerveau(sys.modules[__name__], yt, *[os.environ[k] for k in ("ROBOT_WWW", "ROBOT_ANALYSE") if k in os.environ]).passe()

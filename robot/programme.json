@@ -1,21 +1,28 @@
 [
  {
-  "id": "v13",
+  "id": "v40",
   "quand": "2027-01-02T10:00",
   "reseaux": [
    "youtube"
   ],
-  "titre": "Dans cette ville, tout ce que tu dessines devient vrai ✏️ #shorts",
-  "texte": "Dans cette ville, tout ce que tu dessines devient vrai ✏️ Ma mère, elle, ne dessine plus depuis dix ans. Et j'ai trouvé son carnet… 😳\n\nVite, il commence à pleuvoir : mets un ☂️ pour le protéger 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "Si tu avales ta salive, elle t'entend 👂😱 #shorts",
+  "texte": "Dans cette ville, si tu avales ta salive, elle t'entend 👂 Essaie avec moi : le chrono démarre maintenant. Enzo a tenu 3 jours… et puis la cantine a servi du citron 🍋\n\nT'as tenu combien de secondes ? Écris ton score 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v13.mp4",
-  "miniature": "ville/miniatures/v13.jpg",
-  "sous_titres": "ville/srt/v13.srt"
+  "video": "ville/v40.mp4",
+  "miniature": "ville/miniatures/v40.jpg",
+  "sous_titres": "ville/srt/v40.srt",
+  "langues": {
+   "en": {
+    "titre": "If you swallow, she hears you 👂😱 #shorts",
+    "texte": "In this town, if you swallow your spit, she hears you 👂 Try it with me: the timer starts now. Enzo lasted 3 days… then the cafeteria served lemon 🍋\n\nHow many seconds did you last? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v40.en.srt"
+   }
+  }
  },
  {
   "id": "v14",
