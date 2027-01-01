@@ -1,6 +1,6 @@
 # Ce que le robot a appris
 
-Mis à jour le 01/01/2027 à 17:21. Une note de 2 veut dire deux fois plus de vues que nos autres vidéos au même âge.
+Mis à jour le 01/01/2027 à 23:58. Une note de 2 veut dire deux fois plus de vues que nos autres vidéos au même âge.
 
 ## Ce qui marche : on continue
 

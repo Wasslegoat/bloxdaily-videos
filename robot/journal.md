@@ -1,11 +1,11 @@
 # Journal du robot
 
-Dernier changement : 01/01/2027 à 23:52 (heure de Paris)
+Dernier changement : 01/01/2027 à 23:59 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
 - Instagram : pas encore branché
 - YouTube anglais : branché sur la chaîne Blox Daily Stories
-- Vidéos d'avance : 32, jusqu'au 14/01
+- Vidéos d'avance : 34, jusqu'au 14/01
 
 À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
@@ -18,6 +18,7 @@ Dernier changement : 01/01/2027 à 23:52 (heure de Paris)
 | 04/01 10:00 | JE SUIS IMMORTEL 😭 #shorts | [programmé le 04/01 à 10:00](https://youtu.be/-tqxx-606RY) | non prévu | non prévu |
 | 04/01 20:30 | LIS PAS CE MOT 😭 #shorts | [programmé le 04/01 à 20:30](https://youtu.be/6HV5h4MwYJo) | non prévu | non prévu |
 | 04/01 21:30 | MY MOM IS THE WEATHER ⛈️ #shorts | non prévu | non prévu | [programmé le 04/01 à 21:30](https://youtu.be/2wCkn2SO668) |
+| 05/01 01:30 | DON'T READ THIS WORD 😭 #shorts | non prévu | non prévu | à venir |
 | 05/01 10:00 | LE PAPA QUE PERSONNE VEUT 💔 #shorts | [programmé le 05/01 à 10:00](https://youtu.be/6tsDhwRWwcs) | non prévu | non prévu |
 | 05/01 20:30 | J'AI MANGÉ LA LUNE 😭 #shorts | [programmé le 05/01 à 20:30](https://youtu.be/vcPIyrBKBJc) | non prévu | non prévu |
 | 05/01 21:30 | I'M IMMORTAL 😭 #shorts | non prévu | non prévu | [programmé le 05/01 à 21:30](https://youtu.be/WclgWbCCMT4) |
@@ -25,6 +26,7 @@ Dernier changement : 01/01/2027 à 23:52 (heure de Paris)
 | 06/01 20:30 | BOUGE PAS 🫵 (surtout ton pouce) #shorts | à venir | non prévu | non prévu |
 | 07/01 10:00 | JE SUIS UN PNJ 😭 (j'ai qu'une phrase) #shorts | à venir | non prévu | non prévu |
 | 07/01 20:30 | MA MÈRE EST LE BOSS FINAL 💀 #shorts | à venir | non prévu | non prévu |
+| 07/01 21:30 | THE DAD NOBODY WANTS 💔 #shorts | non prévu | non prévu | à venir |
 | 08/01 10:00 | Dans cette ville, tu te recharges avec des câlins 🔋 #shorts | à venir | à venir | non prévu |
 | 08/01 20:30 | Dans cette ville, « à table » te fait APPARAÎTRE à table 🍝 #shorts | à venir | à venir | non prévu |
 | 08/01 21:30 | EVERYBODY FORGETS ME 😭 #shorts | non prévu | non prévu | [programmé le 08/01 à 21:30](https://youtu.be/JPSZBKSEXv8) |
