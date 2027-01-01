@@ -1,6 +1,7 @@
 """Robot BloxDaily : programme les vidéos sur YouTube et publie les Reels sur Instagram, sans application tierce.
 
 programme.json = ce qui doit sortir ; etat.json = ce qui est fait ; journal.md = la même chose, à lire.
+cerveau.py = la suite : mesures, leçons, veille, premier commentaire, playlists, secours des films.
 Les clés viennent des secrets du dépôt GitHub. Elles ne sont jamais affichées ni enregistrées.
 """
 import json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -67,11 +68,14 @@ def note(v, reseau, **infos):
     sauve()
 
 
-def sauve():
+def sauve(message="Robot : mise à jour du journal"):
     (ICI / "etat.json").write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n")
     lignes = ["# Journal du robot", "", f"Dernier changement : {datetime.now(PARIS):%d/%m/%Y à %H:%M} (heure de Paris)", ""]
     for nom, cle in (("YouTube", "youtube"), ("Instagram", "instagram")):
         lignes.append(f"- {nom} : {etat.get('connexions', {}).get(cle, 'pas encore branché')}")
+    avance = [v for v in prog if heure(v) > maintenant()]
+    lignes.append(f"- Vidéos d'avance : {len(avance)}" + (f", jusqu'au {max(map(heure, avance)):%d/%m}" if avance else ""))
+    lignes += ["", "À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md)."]
     lignes += ["", "| Date | Vidéo | YouTube | Instagram |", "|---|---|---|---|"]
     for v in sorted(prog, key=heure):
         c = []
@@ -83,10 +87,10 @@ def sauve():
     if os.environ.get("ROBOT_GIT") != "1":
         return
     g = lambda *a: subprocess.run(["git", "-C", str(ICI.parent), *a], capture_output=True, text=True)
-    g("add", "robot/etat.json", "robot/journal.md")
+    g("add", "robot")
     if g("diff", "--cached", "--quiet").returncode == 0:
         return
-    g("-c", "user.name=robot-bloxdaily", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-qm", "Robot : mise à jour du journal")
+    g("-c", "user.name=robot-bloxdaily", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-qm", message)
     for i in range(5):
         if g("push", "-q", "origin", "HEAD:main").returncode == 0:
             return
@@ -135,7 +139,7 @@ class YouTube:
                 continue
             deja = self.titres.get(simple(v["titre"]))
             if deja:
-                note(v, "youtube", statut="déjà sur la chaîne", lien=f"https://youtu.be/{deja}", miniature="non touchée")
+                note(v, "youtube", statut="déjà sur la chaîne", lien=f"https://youtu.be/{deja}", video=deja, miniature="non touchée")
             elif reste < -RETARD_MAX:
                 note(v, "youtube", statut="raté (trop tard, pas publié)")
                 erreurs.append(f"{v['id']} : raté sur YouTube")
@@ -149,6 +153,8 @@ class YouTube:
 
     def envoie(self, v, reste):
         video = appel_fichier(v["video"])
+        if len(video) < 200_000 or video[4:8] != b"ftyp" or b"moov" not in video:
+            raise Refus("le fichier vidéo est abîmé, rien n'est envoyé")
         statut = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "privacyStatus": "public"}
         prog_ = reste > timedelta(minutes=10)
         if prog_:
@@ -181,9 +187,22 @@ class YouTube:
                     except Refus as e:
                         note(v, "youtube", miniature="refusée")
                         erreurs.append(f"{v['id']} miniature : {e}")
+                    if v.get("sous_titres"):
+                        self.sous_titres(v, vid)
             if time.time() > fin:
                 return
             time.sleep(PAUSE)
+
+
+    def sous_titres(self, v, vid):
+        """Sous-titres français exacts : YouTube traduit mieux à partir d'eux. Un refus n'est pas grave."""
+        try:
+            infos = json.dumps({"snippet": {"videoId": vid, "language": "fr", "name": "Français"}}).encode()
+            corps = b"--bd\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + infos + b"\r\n--bd\r\nContent-Type: application/octet-stream\r\n\r\n" + appel_fichier(v["sous_titres"]) + b"\r\n--bd--"
+            appel(f"{YT}/upload/youtube/v3/captions?uploadType=multipart&part=snippet", corps, {**self.auth, "Content-Type": "multipart/related; boundary=bd"})
+            note(v, "youtube", sous_titres="mis")
+        except Refus as e:
+            print(f"{v['id']} sous-titres : {e}", flush=True)
 
 
 def appel_fichier(chemin):
@@ -274,6 +293,11 @@ if __name__ == "__main__":
     ig.essai()
     yt.passe(AVANCE_YT, PAR_PASSAGE)
     yt.miniatures(600)
+    try:
+        import cerveau
+        cerveau.Cerveau(sys.modules[__name__], yt, *[os.environ[k] for k in ("ROBOT_WWW", "ROBOT_ANALYSE") if k in os.environ]).passe()
+    except Exception as e:  # le cerveau ne doit jamais empêcher de publier
+        print(f"cerveau : panne ({type(e).__name__} : {str(e)[:200]})", flush=True)
     if erreurs:
         sys.exit("À regarder :\n- " + "\n- ".join(erreurs))  # GitHub prévient alors le propriétaire par e-mail
     print("Tout est bon.")

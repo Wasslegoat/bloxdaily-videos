@@ -14,7 +14,8 @@
    "animation"
   ],
   "video": "ville/v13.mp4",
-  "miniature": "ville/miniatures/v13.jpg"
+  "miniature": "ville/miniatures/v13.jpg",
+  "sous_titres": "ville/srt/v13.srt"
  },
  {
   "id": "v14",
@@ -31,7 +32,8 @@
    "animation"
   ],
   "video": "ville/v14.mp4",
-  "miniature": "ville/miniatures/v14.jpg"
+  "miniature": "ville/miniatures/v14.jpg",
+  "sous_titres": "ville/srt/v14.srt"
  },
  {
   "id": "v25",
@@ -49,7 +51,8 @@
    "animation"
   ],
   "video": "ville/v25.mp4",
-  "miniature": "ville/miniatures/v25.jpg"
+  "miniature": "ville/miniatures/v25.jpg",
+  "sous_titres": "ville/srt/v25.srt"
  },
  {
   "id": "v26",
@@ -67,7 +70,8 @@
    "animation"
   ],
   "video": "ville/v26.mp4",
-  "miniature": "ville/miniatures/v26.jpg"
+  "miniature": "ville/miniatures/v26.jpg",
+  "sous_titres": "ville/srt/v26.srt"
  },
  {
   "id": "v27",
@@ -85,7 +89,8 @@
    "animation"
   ],
   "video": "ville/v27.mp4",
-  "miniature": "ville/miniatures/v27.jpg"
+  "miniature": "ville/miniatures/v27.jpg",
+  "sous_titres": "ville/srt/v27.srt"
  },
  {
   "id": "v28",
@@ -103,7 +108,8 @@
    "animation"
   ],
   "video": "ville/v28.mp4",
-  "miniature": "ville/miniatures/v28.jpg"
+  "miniature": "ville/miniatures/v28.jpg",
+  "sous_titres": "ville/srt/v28.srt"
  },
  {
   "id": "v29",
@@ -121,7 +127,8 @@
    "animation"
   ],
   "video": "ville/v29.mp4",
-  "miniature": "ville/miniatures/v29.jpg"
+  "miniature": "ville/miniatures/v29.jpg",
+  "sous_titres": "ville/srt/v29.srt"
  },
  {
   "id": "v30",
@@ -139,7 +146,8 @@
    "animation"
   ],
   "video": "ville/v30.mp4",
-  "miniature": "ville/miniatures/v30.jpg"
+  "miniature": "ville/miniatures/v30.jpg",
+  "sous_titres": "ville/srt/v30.srt"
  },
  {
   "id": "v31",
@@ -157,7 +165,8 @@
    "animation"
   ],
   "video": "ville/v31.mp4",
-  "miniature": "ville/miniatures/v31.jpg"
+  "miniature": "ville/miniatures/v31.jpg",
+  "sous_titres": "ville/srt/v31.srt"
  },
  {
   "id": "v32",
@@ -175,7 +184,8 @@
    "animation"
   ],
   "video": "ville/v32.mp4",
-  "miniature": "ville/miniatures/v32.jpg"
+  "miniature": "ville/miniatures/v32.jpg",
+  "sous_titres": "ville/srt/v32.srt"
  },
  {
   "id": "v33",
@@ -193,7 +203,8 @@
    "animation"
   ],
   "video": "ville/v33.mp4",
-  "miniature": "ville/miniatures/v33.jpg"
+  "miniature": "ville/miniatures/v33.jpg",
+  "sous_titres": "ville/srt/v33.srt"
  },
  {
   "id": "v34",
@@ -211,7 +222,8 @@
    "animation"
   ],
   "video": "ville/v34.mp4",
-  "miniature": "ville/miniatures/v34.jpg"
+  "miniature": "ville/miniatures/v34.jpg",
+  "sous_titres": "ville/srt/v34.srt"
  },
  {
   "id": "v35",
@@ -229,7 +241,8 @@
    "animation"
   ],
   "video": "ville/v35.mp4",
-  "miniature": "ville/miniatures/v35.jpg"
+  "miniature": "ville/miniatures/v35.jpg",
+  "sous_titres": "ville/srt/v35.srt"
  },
  {
   "id": "v36",
@@ -247,7 +260,8 @@
    "animation"
   ],
   "video": "ville/v36.mp4",
-  "miniature": "ville/miniatures/v36.jpg"
+  "miniature": "ville/miniatures/v36.jpg",
+  "sous_titres": "ville/srt/v36.srt"
  },
  {
   "id": "v37",
@@ -265,7 +279,8 @@
    "animation"
   ],
   "video": "ville/v37.mp4",
-  "miniature": "ville/miniatures/v37.jpg"
+  "miniature": "ville/miniatures/v37.jpg",
+  "sous_titres": "ville/srt/v37.srt"
  },
  {
   "id": "v38",
@@ -283,6 +298,7 @@
    "animation"
   ],
   "video": "ville/v38.mp4",
-  "miniature": "ville/miniatures/v38.jpg"
+  "miniature": "ville/miniatures/v38.jpg",
+  "sous_titres": "ville/srt/v38.srt"
  }
 ]
