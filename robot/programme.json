@@ -25,22 +25,29 @@
   }
  },
  {
-  "id": "v14",
+  "id": "v41",
   "quand": "2027-01-02T20:30",
   "reseaux": [
    "youtube"
   ],
-  "titre": "Dans cette ville, tu vieillis seulement si on te le souhaite 🎂 #shorts",
-  "texte": "Dans cette ville, tu vieillis seulement si on te souhaite ton anniversaire 🎂 Ma mère oublie toujours le mien. J'ai compris pourquoi trop tard 💔\n\nÉcris le prénom de quelqu'un qui ne doit JAMAIS vieillir 💛👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "SWIPE PAS 😭 #shorts",
+  "texte": "Dans cette ville, on habite dans ton téléphone. Si tu swipes… je tombe 😭 Tu vois la barre tout en haut ? C'est mon échelle 🪜\n\nÉcris « je suis resté » si t'es allé jusqu'au bout 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v14.mp4",
-  "miniature": "ville/miniatures/v14.jpg",
-  "sous_titres": "ville/srt/v14.srt"
+  "video": "ville/v41.mp4",
+  "miniature": "ville/miniatures/v41.jpg",
+  "sous_titres": "ville/srt/v41.srt",
+  "langues": {
+   "en": {
+    "titre": "DON'T SWIPE 😭 #shorts",
+    "texte": "In this town, we live inside your phone. If you swipe… I fall 😭 See the bar at the top? That's my ladder 🪜\n\nWrite \"I stayed\" if you made it to the end 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v41.en.srt"
+   }
+  }
  },
  {
   "id": "v25",
