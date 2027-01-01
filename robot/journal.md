@@ -16,7 +16,7 @@ Dernier changement : 01/01/2027 à 23:43 (heure de Paris)
 | 03/01 10:00 | SOURIS PAS 😐 (ça te vieillit) #shorts | [programmé le 03/01 à 10:00](https://youtu.be/ND0SRcZKnLE) | non prévu | non prévu |
 | 03/01 20:30 | TOUT LE MONDE M'OUBLIE 😭 #shorts | [programmé le 03/01 à 20:30](https://youtu.be/fv1-aF6jHdU) | non prévu | non prévu |
 | 04/01 10:00 | JE SUIS IMMORTEL 😭 #shorts | [programmé le 04/01 à 10:00](https://youtu.be/-tqxx-606RY) | non prévu | non prévu |
-| 04/01 20:30 | LIS PAS CE MOT 😭 #shorts | à venir | non prévu | non prévu |
+| 04/01 20:30 | LIS PAS CE MOT 😭 #shorts | [programmé le 04/01 à 20:30](https://youtu.be/6HV5h4MwYJo) | non prévu | non prévu |
 | 04/01 21:30 | MY MOM IS THE WEATHER ⛈️ #shorts | non prévu | non prévu | à venir |
 | 05/01 10:00 | LE PAPA QUE PERSONNE VEUT 💔 #shorts | à venir | non prévu | non prévu |
 | 05/01 20:30 | J'AI MANGÉ LA LUNE 😭 #shorts | à venir | non prévu | non prévu |
