@@ -14,7 +14,7 @@ Dernier changement : 01/01/2027 à 23:43 (heure de Paris)
 | 02/01 10:00 | Si tu avales ta salive, elle t'entend 👂😱 #shorts | [programmé le 02/01 à 10:00](https://youtu.be/mCEATc0GcKA) | non prévu | non prévu |
 | 02/01 20:30 | SWIPE PAS 😭 #shorts | [programmé le 02/01 à 20:30](https://youtu.be/j4aHdTJLnOA) | non prévu | non prévu |
 | 03/01 10:00 | SOURIS PAS 😐 (ça te vieillit) #shorts | [programmé le 03/01 à 10:00](https://youtu.be/ND0SRcZKnLE) | non prévu | non prévu |
-| 03/01 20:30 | TOUT LE MONDE M'OUBLIE 😭 #shorts | à venir | non prévu | non prévu |
+| 03/01 20:30 | TOUT LE MONDE M'OUBLIE 😭 #shorts | [programmé le 03/01 à 20:30](https://youtu.be/fv1-aF6jHdU) | non prévu | non prévu |
 | 04/01 10:00 | JE SUIS IMMORTEL 😭 #shorts | à venir | non prévu | non prévu |
 | 04/01 20:30 | LIS PAS CE MOT 😭 #shorts | à venir | non prévu | non prévu |
 | 04/01 21:30 | MY MOM IS THE WEATHER ⛈️ #shorts | non prévu | non prévu | à venir |
