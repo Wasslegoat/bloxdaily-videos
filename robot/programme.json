@@ -150,6 +150,31 @@
   }
  },
  {
+  "id": "v49",
+  "quand": "2027-01-06T10:00",
+  "reseaux": [
+   "youtube"
+  ],
+  "titre": "MA MÈRE EST LA MÉTÉO ⛈️ #shorts",
+  "texte": "Dans cette ville, la météo, c'est ma mère ☀️ Elle est fatiguée : brouillard. J'ai caché ses clés : neige en juillet. Et un jour… plus rien. Juste un ciel gris 🌫️\n\nSi ta mère était la météo, il ferait quel temps ce soir ? ☀️ 🌤️ 🌧️ ⛈️ 👇\n\n#danscetteville #histoire #storytime #animation",
+  "tags": [
+   "dans cette ville",
+   "histoire",
+   "storytime",
+   "animation"
+  ],
+  "video": "ville/v49.mp4",
+  "miniature": "ville/miniatures/v49.jpg",
+  "sous_titres": "ville/srt/v49.srt",
+  "langues": {
+   "en": {
+    "titre": "MY MOM IS THE WEATHER ⛈️ #shorts",
+    "texte": "In this town, the weather is my mom ☀️ She's tired: fog. I hid her keys: snow in July. And one day… nothing. Just a gray sky 🌫️\n\nIf your mom was the weather, what would it be like tonight? ☀️ 🌤️ 🌧️ ⛈️ 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v49.en.srt"
+   }
+  }
+ },
+ {
   "id": "v25",
   "quand": "2027-01-08T10:00",
   "reseaux": [
