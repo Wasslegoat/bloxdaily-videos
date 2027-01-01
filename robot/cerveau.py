@@ -397,9 +397,13 @@ class Cerveau:
         if self.en and self.en.pret:  # chaîne anglaise : même premier commentaire, en anglais
             sans_casser("commentaires anglais", lambda: self.commente(self.publiees(14, self.en), self.en))
         sans_casser("stock", self.stock)
-        if not self.a_mesurer(timedelta(hours=2, minutes=50)):
+        premier = self.yt.pret and not (self.ici / "prive.cms").exists()  # tout juste branché : lecture sans attendre
+        if not premier and not self.a_mesurer(timedelta(hours=2, minutes=50)):
             return
-        nouveau_jour = not self.mesures.get("bilan") or self.t - quand(self.mesures["bilan"]) > timedelta(hours=20)
+        # bilan chaque soir, au premier passage après 20 h à Paris (19 h UTC) : tout est frais pour le rendez-vous de minuit
+        soir = self.t.astimezone(timezone.utc).replace(hour=19, minute=0, second=0, microsecond=0)
+        soir -= timedelta(days=1) if soir > self.t else timedelta(0)
+        nouveau_jour = premier or not self.mesures.get("bilan") or quand(self.mesures["bilan"]) < soir
         sans_casser("mesure", self.mesure)
         L = sans_casser("avis", self.juge) or []
         if self.yt.pret:
