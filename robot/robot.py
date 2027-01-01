@@ -18,7 +18,7 @@ FICHIERS = os.environ.get("ROBOT_FICHIERS", "https://raw.githubusercontent.com/W
 PAUSE = float(os.environ.get("ROBOT_PAUSE", "15"))
 CHAINE, COMPTE = "UCJJcIKvYoEs05HFdgs5bVxQ", "bloxdaily_official"  # garde-fou : jamais sur un autre compte
 CHAINE_EN, NOM_EN = os.environ.get("ROBOT_CHAINE_EN", ""), "bloxdailystories"  # chaîne anglaise : trouvée par son nom si son identifiant n'est pas rempli
-AVANCE_YT, PAR_PASSAGE = timedelta(days=14), 12
+AVANCE_YT, PAR_PASSAGE, PAR_JOUR = timedelta(days=14), 12, 6  # 6 envois d'avance par jour : YouTube bloque vers 10, et le film du mercredi doit toujours passer
 ATTENTE_IG, RETARD_MAX = timedelta(minutes=80), timedelta(hours=6)
 
 prog = json.loads((ICI / "programme.json").read_text())
@@ -113,6 +113,7 @@ def connexion(reseau, texte):
 
 
 # ---------- YouTube ----------
+LIMITE = r"exceeded the number of videos|uploaded too many|quota|^429"  # « trop pour aujourd'hui » : on réessaie plus tard
 FORMES = {"YT_CLIENT_ID": (r"\d{6,}-[a-z0-9]{20,}\.apps\.googleusercontent\.com", "l'ID client, qui finit par .apps.googleusercontent.com"),
           "YT_CLIENT_SECRET": (r"GOCSPX-[\w-]{20,}", "le code secret, qui commence par GOCSPX-"),
           "YT_REFRESH_TOKEN": (r"1//[\w-]{30,}", "le Refresh token, qui commence par 1//")}
@@ -140,7 +141,7 @@ class YouTube:
         self.reseau, self.chaine, self.langue = reseau, chaine, langue
         cles = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", jeton)}
         manque = [k for k, x in cles.items() if not x]
-        self.pret = False
+        self.pret = self.plein = False
         if manque and reseau != "youtube":
             return  # la chaîne anglaise est facultative : rien à signaler
         if manque:
@@ -182,12 +183,14 @@ class YouTube:
             note(v, self.reseau, rattrapage=f"{jour:%Y-%m-%dT%H:%M}")
 
     def passe(self, horizon, maxi):
-        if not self.pret:
+        if not self.pret or self.plein:
             return
         self.rattrape()
         for v in sorted(prog, key=lambda v: heure(v, self.reseau)):
             reste = heure(v, self.reseau) - maintenant()
             if self.reseau not in v["reseaux"] or etat.get(v["id"], {}).get(self.reseau, {}).get("statut") or reste > horizon or maxi <= 0:
+                continue
+            if reste > timedelta(hours=12) and sum(e.get(self.reseau, {}).get("envoye") == f"{datetime.now(PARIS):%d/%m/%Y}" for e in etat.values() if isinstance(e, dict) and isinstance(e.get(self.reseau), dict)) >= int(os.environ.get("ROBOT_PAR_JOUR", PAR_JOUR)):
                 continue
             deja = self.titres.get(simple(v["titre"]))
             if deja:
@@ -197,6 +200,12 @@ class YouTube:
                 try:
                     self.envoie(v, reste)
                 except Refus as e:
+                    if re.search(LIMITE, str(e)):  # limite d'envois par jour de YouTube : la suite partira plus tard, rien de cassé
+                        print(f"{v['id']} {self.reseau} : limite d'envois du jour atteinte, la suite attend le prochain passage", flush=True)
+                        if reste < timedelta(hours=6):
+                            erreurs.append(f"{v['id']} {self.reseau} : limite d'envois atteinte alors que la vidéo sort bientôt")
+                        self.plein = True
+                        return
                     erreurs.append(f"{v['id']} {self.reseau} : {e}")
                     print(f"{v['id']} {self.reseau} : échec, nouvel essai au prochain passage ({e})", flush=True)
 
@@ -216,7 +225,7 @@ class YouTube:
                      {**self.auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(video))})
         _, r = appel(h["Location"], video, {**self.auth, "Content-Type": "video/mp4"}, "PUT", 900)
         self.titres[simple(v["titre"])] = r["id"]
-        note(v, self.reseau, statut=f"programmé le {heure(v, self.reseau):%d/%m à %H:%M}" if prog_ else "publié", lien=f"https://youtu.be/{r['id']}", video=r["id"], miniature="à mettre")
+        note(v, self.reseau, statut=f"programmé le {heure(v, self.reseau):%d/%m à %H:%M}" if prog_ else "publié", lien=f"https://youtu.be/{r['id']}", video=r["id"], miniature="à mettre", envoye=f"{datetime.now(PARIS):%d/%m/%Y}")
 
     def miniatures(self, duree):
         """YouTube n'accepte la miniature d'un Short qu'une fois la vidéo traitée."""
@@ -233,13 +242,16 @@ class YouTube:
             for v in reste:
                 vid = etat[v["id"]][self.reseau]["video"]
                 if vid in fini:
+                    if "sous_titres" not in etat[v["id"]][self.reseau]:
+                        self.sous_titres(v, vid)
                     try:
                         appel(f"{YT}/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media", appel_fichier(v["miniature"]), {**self.auth, "Content-Type": "image/jpeg"}, "POST")
                         note(v, self.reseau, miniature="mise")
                     except Refus as e:
+                        if re.search(LIMITE, str(e)):
+                            return print(f"{v['id']} {self.reseau} : trop de miniatures aujourd'hui, nouvel essai au prochain passage", flush=True)
                         note(v, self.reseau, miniature="refusée")
                         erreurs.append(f"{v['id']} miniature : {e}")
-                    self.sous_titres(v, vid)
             if time.time() > fin:
                 return
             time.sleep(PAUSE)
