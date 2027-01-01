@@ -452,23 +452,30 @@
   "sous_titres": "ville/srt/v45_en.srt"
  },
  {
-  "id": "v25",
+  "id": "v52",
   "quand": "2027-01-08T10:00",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, tu te recharges avec des câlins 🔋 #shorts",
-  "texte": "Dans cette ville, on a tous une batterie, et elle se recharge avec des câlins 🔋 Moi, je suis toujours à 100 %. Ma mère, elle, met un gros pull même en été… et hier, j'ai soulevé la manche 💔\n\nMets une 🔋 : chaque pile, c'est 1 % pour elle 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "J'AI VENDU MA PETITE SŒUR 😭 (2 €) #shorts",
+  "texte": "J'ai vendu ma petite sœur. 2 euros, avec la poussette 🍼 La boulangère me l'a ramenée au bout d'une heure, le facteur a tenu 20 minutes… Et puis un monsieur l'a gardée. Et là, la maison, elle faisait plus aucun bruit 💔\n\nTon frère ou ta sœur… tu le vends combien ? Écris ton prix 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v25.mp4",
-  "miniature": "ville/miniatures/v25.jpg",
-  "sous_titres": "ville/srt/v25.srt"
+  "video": "ville/v52.mp4",
+  "miniature": "ville/miniatures/v52.jpg",
+  "sous_titres": "ville/srt/v52.srt",
+  "langues": {
+   "en": {
+    "titre": "I SOLD MY LITTLE SISTER 😭 ($2) #shorts",
+    "texte": "I sold my little sister. Two bucks, stroller included 🍼 The baker brought her back after an hour, the mailman lasted 20 minutes… And then a man kept her. And the house went silent 💔\n\nYour brother or sister… what's your price? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v52.en.srt"
+   }
+  }
  },
  {
   "id": "v26",
