@@ -2,6 +2,6 @@
  "connexions": {
   "youtube": "branché sur la chaîne BloxDaily",
   "instagram": "pas encore branché",
-  "youtube_en": "refusé (401 : invalid_client The OAuth client was not found.) ; YT_CLIENT_ID n'a pas la bonne forme : il faut l'ID client, qui finit par .apps.googleusercontent.com (là, on dirait le Refresh token) ; YT_CLIENT_SECRET n'a pas la bonne forme : il faut le code secret, qui commence par GOCSPX- (là, on dirait le Refresh token)"
+  "youtube_en": "refusé (401 : unauthorized_client Unauthorized)"
  }
 }
