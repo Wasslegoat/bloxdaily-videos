@@ -163,6 +163,8 @@ class YouTube:
             self.pret = True
             connexion(reseau, f"branché sur la chaîne {c[0]['snippet']['title']}")
         except Refus as e:
+            if "unauthorized_client" in str(e):
+                cloche.append("ce Refresh token n'a pas été créé avec cette clé : dans l'outil de Google, remplir d'abord la roue dentée (ID client et code secret), puis refaire Authorize et Exchange")
             erreurs.append(f"{reseau} : {e}")
             connexion(reseau, f"refusé ({e})" + "".join(f" ; {x}" for x in cloche))
 
@@ -371,5 +373,11 @@ if __name__ == "__main__":
     except Exception as e:  # le cerveau ne doit jamais empêcher de publier
         print(f"cerveau : panne ({type(e).__name__} : {str(e)[:200]})", flush=True)
     if erreurs:
-        sys.exit("À regarder :\n- " + "\n- ".join(erreurs))  # GitHub prévient alors le propriétaire par e-mail
+        jour, deja = f"{datetime.now(PARIS):%d/%m/%Y}", etat.get("alertes", {})
+        neuves = [e for e in erreurs if deja.get(e) != jour]
+        if neuves:
+            etat["alertes"] = {e: jour for e in erreurs}
+            sauve()
+            sys.exit("À regarder :\n- " + "\n- ".join(erreurs))  # GitHub prévient alors le propriétaire par e-mail
+        sys.exit(print("Déjà signalé aujourd'hui :\n- " + "\n- ".join(erreurs)))  # même souci : un seul e-mail par jour
     print("Tout est bon.")
