@@ -50,7 +50,8 @@ def duree(t):
 
 
 class Cerveau:
-    def __init__(self, R, yt, base="https://www.youtube.com", analyse="https://youtubeanalytics.googleapis.com"):
+    def __init__(self, R, yt, base="https://www.youtube.com", analyse="https://youtubeanalytics.googleapis.com", en=None):
+        self.en = en
         self.R, self.yt, self.base, self.analyse, self.ici = R, yt, base, analyse, R.ICI
         self.mesures = lit_json(self.ici / "mesures.json", {"videos": {}})
         self.fiches = lit_json(self.ici / "fiches.json", {})
@@ -274,29 +275,30 @@ class Cerveau:
                 print("chiffrement impossible : chiffres privés non gardés", flush=True)
 
     # ---------- agir ----------
-    def publiees(self, jours):
+    def publiees(self, jours, yt=None):
         """Nos vidéos du programme déjà visibles par tout le monde, depuis moins de n jours."""
-        C = {}
+        C, yt = {}, yt or self.yt
         for v in self.R.prog:
-            e, age = self.R.etat.get(v["id"], {}).get("youtube", {}), self.t - self.R.heure(v, "youtube")
+            e, age = self.R.etat.get(v["id"], {}).get(yt.reseau, {}), self.t - self.R.heure(v, yt.reseau)
             vid = e.get("video") or (re.search(r"youtu\.be/([\w-]+)", e.get("lien", "")) or [0, None])[1]
             if vid and timedelta(0) < age < timedelta(days=jours):
                 C[vid] = v
         if not C:
             return []
-        P = {i["id"] for i in self.yt.lit("videos", part="status", id=",".join(list(C)[:50])).get("items", []) if i["status"]["privacyStatus"] == "public"}
+        P = {i["id"] for i in yt.lit("videos", part="status", id=",".join(list(C)[:50])).get("items", []) if i["status"]["privacyStatus"] == "public"}
         return [(i, v) for i, v in C.items() if i in P]
 
-    def commente(self, V):
+    def commente(self, V, yt=None):
         """Premier commentaire : la question de la vidéo, celle qui finit par 👇 dans le texte."""
+        yt = yt or self.yt
         for vid, v in V:
-            e = self.R.etat[v["id"]]["youtube"]
+            e = self.R.etat[v["id"]][yt.reseau]
             texte = v.get("commentaire") or next((l for l in v["texte"].split("\n") if "👇" in l), None)
-            if not texte or e.get("commentaire") or self.t - self.R.heure(v, "youtube") > timedelta(days=2):
+            if not texte or e.get("commentaire") or self.t - self.R.heure(v, yt.reseau) > timedelta(days=2):
                 continue
             try:
-                self.R.appel(f"{self.R.YT}/youtube/v3/commentThreads?part=snippet", json.dumps({"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": texte}}}}).encode(), {**self.yt.auth, "Content-Type": "application/json; charset=UTF-8"})
-                self.R.note(v, "youtube", commentaire="posé")
+                self.R.appel(f"{self.R.YT}/youtube/v3/commentThreads?part=snippet", json.dumps({"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": texte}}}}).encode(), {**yt.auth, "Content-Type": "application/json; charset=UTF-8"})
+                self.R.note(v, yt.reseau, commentaire="posé")
             except self.R.Refus as x:
                 print(f"{v['id']} commentaire : {x}", flush=True)
                 if str(x).startswith("403"):
@@ -392,6 +394,8 @@ class Cerveau:
             V = sans_casser("vidéos visibles", self.publiees, 14) or []
             sans_casser("commentaires", self.commente, V)
             sans_casser("tâches", self.taches)
+        if self.en and self.en.pret:  # chaîne anglaise : même premier commentaire, en anglais
+            sans_casser("commentaires anglais", lambda: self.commente(self.publiees(14, self.en), self.en))
         sans_casser("stock", self.stock)
         if not self.a_mesurer(timedelta(hours=2, minutes=50)):
             return

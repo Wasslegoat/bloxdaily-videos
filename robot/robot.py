@@ -332,7 +332,7 @@ if __name__ == "__main__":
     en.miniatures(600)
     try:
         import cerveau
-        cerveau.Cerveau(sys.modules[__name__], yt, *[os.environ[k] for k in ("ROBOT_WWW", "ROBOT_ANALYSE") if k in os.environ]).passe()
+        cerveau.Cerveau(sys.modules[__name__], yt, *[os.environ[k] for k in ("ROBOT_WWW", "ROBOT_ANALYSE") if k in os.environ], en=en).passe()
     except Exception as e:  # le cerveau ne doit jamais empêcher de publier
         print(f"cerveau : panne ({type(e).__name__} : {str(e)[:200]})", flush=True)
     if erreurs:
