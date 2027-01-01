@@ -162,7 +162,5 @@
  "alertes": {
   "youtube_en : miniatures refusées tant que la chaîne n'est pas vérifiée par téléphone (https://www.youtube.com/verify), elles seront mises toutes seules ensuite": "01/01/2027"
  },
- "miniatures_bloquees": {
-  "youtube_en": "2027-01-01T22:52+00:00"
- }
+ "miniatures_bloquees": {}
 }
