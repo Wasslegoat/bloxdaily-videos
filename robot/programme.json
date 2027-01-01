@@ -244,6 +244,31 @@
   }
  },
  {
+  "id": "v45",
+  "quand": "2027-01-06T20:30",
+  "reseaux": [
+   "youtube"
+  ],
+  "titre": "BOUGE PAS 🫵 (surtout ton pouce) #shorts",
+  "texte": "Dans cette ville, quand la musique s'arrête, plus personne ne bouge 🧍 Le prof a éternué : il parle en canard 🦆 Et papi Marcel, lui, il a pas bougé depuis 30 ans. J'ai compris pourquoi 💛\n\nT'as bougé ? Alors écris COIN COIN 🦆👇\n\n#danscetteville #histoire #storytime #animation",
+  "tags": [
+   "dans cette ville",
+   "histoire",
+   "storytime",
+   "animation"
+  ],
+  "video": "ville/v45.mp4",
+  "miniature": "ville/miniatures/v45.jpg",
+  "sous_titres": "ville/srt/v45.srt",
+  "langues": {
+   "en": {
+    "titre": "DON'T MOVE 🫵 (especially your thumb) #shorts",
+    "texte": "In this town, when the music stops, nobody moves 🧍 The teacher sneezed: now he talks like a duck 🦆 And Grandpa Marcel hasn't moved for 30 years. Now I know why 💛\n\nDid you move? Then write QUACK QUACK 🦆👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v45.en.srt"
+   }
+  }
+ },
+ {
   "id": "v25",
   "quand": "2027-01-08T10:00",
   "reseaux": [
