@@ -1,9 +1,12 @@
 # Journal du robot
 
-Dernier changement : 01/01/2027 à 17:00 (heure de Paris)
+Dernier changement : 01/01/2027 à 17:21 (heure de Paris)
 
 - YouTube : pas encore branché
 - Instagram : pas encore branché
+- Vidéos d'avance : 16, jusqu'au 14/01
+
+À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
 | Date | Vidéo | YouTube | Instagram |
 |---|---|---|---|
