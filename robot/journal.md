@@ -1,8 +1,8 @@
 # Journal du robot
 
-Dernier changement : 01/01/2027 à 23:38 (heure de Paris)
+Dernier changement : 01/01/2027 à 23:42 (heure de Paris)
 
-- YouTube : refusé (401 : invalid_client The OAuth client was not found.) ; YT_CLIENT_ID n'a pas la bonne forme : il faut l'ID client, qui finit par .apps.googleusercontent.com (là, on dirait le Refresh token) ; YT_CLIENT_SECRET n'a pas la bonne forme : il faut le code secret, qui commence par GOCSPX- (là, on dirait le Refresh token)
+- YouTube : branché sur la chaîne BloxDaily
 - Instagram : pas encore branché
 - YouTube anglais : refusé (401 : invalid_client The OAuth client was not found.) ; YT_CLIENT_ID n'a pas la bonne forme : il faut l'ID client, qui finit par .apps.googleusercontent.com (là, on dirait le Refresh token) ; YT_CLIENT_SECRET n'a pas la bonne forme : il faut le code secret, qui commence par GOCSPX- (là, on dirait le Refresh token)
 - Vidéos d'avance : 31, jusqu'au 14/01
