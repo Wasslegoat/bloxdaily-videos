@@ -114,6 +114,7 @@ def connexion(reseau, texte):
 
 # ---------- YouTube ----------
 LIMITE = r"exceeded the number of videos|uploaded too many|quota|^429"  # « trop pour aujourd'hui » : on réessaie plus tard
+TELEPHONE = "miniatures refusées tant que la chaîne n'est pas vérifiée par téléphone (https://www.youtube.com/verify), elles seront mises toutes seules ensuite"
 FORMES = {"YT_CLIENT_ID": (r"\d{6,}-[a-z0-9]{20,}\.apps\.googleusercontent\.com", "l'ID client, qui finit par .apps.googleusercontent.com"),
           "YT_CLIENT_SECRET": (r"GOCSPX-[\w-]{20,}", "le code secret, qui commence par GOCSPX-"),
           "YT_REFRESH_TOKEN": (r"1//[\w-]{30,}", "le Refresh token, qui commence par 1//")}
@@ -163,6 +164,8 @@ class YouTube:
             self.pret = True
             connexion(reseau, f"branché sur la chaîne {c[0]['snippet']['title']}")
         except Refus as e:
+            if "quota" in str(e):  # trop d'appels aujourd'hui : rien n'est cassé, ça repart le lendemain vers 9 h
+                return print(f"{reseau} : limite de Google atteinte pour aujourd'hui, la suite attend", flush=True)
             if "unauthorized_client" in str(e):
                 cloche.append("ce Refresh token n'a pas été créé avec cette clé : dans l'outil de Google, remplir d'abord la roue dentée (ID client et code secret), puis refaire Authorize et Exchange")
             erreurs.append(f"{reseau} : {e}")
@@ -231,7 +234,9 @@ class YouTube:
 
     def miniatures(self, duree):
         """YouTube n'accepte la miniature d'un Short qu'une fois la vidéo traitée."""
-        fin = time.time() + duree
+        fin, bloc = time.time() + duree, etat.setdefault("miniatures_bloquees", {})
+        if bloc.get(self.reseau) and maintenant() - datetime.fromisoformat(bloc[self.reseau]) < timedelta(hours=2, minutes=50):
+            return erreurs.append(f"{self.reseau} : {TELEPHONE}")
         while self.pret:
             reste = [v for v in prog if etat.get(v["id"], {}).get(self.reseau, {}).get("miniature") == "à mettre"]
             if not reste:
@@ -240,18 +245,23 @@ class YouTube:
                 ids = ",".join(etat[v["id"]][self.reseau]["video"] for v in reste[:50])
                 fini = {i["id"] for i in self.lit("videos", part="processingDetails", id=ids).get("items", []) if i.get("processingDetails", {}).get("processingStatus") == "succeeded"}
             except Refus as e:
-                return erreurs.append(f"miniatures : {e}")
+                return None if re.search(LIMITE, str(e)) else erreurs.append(f"miniatures : {e}")
             for v in reste:
                 vid = etat[v["id"]][self.reseau]["video"]
                 if vid in fini:
-                    if "sous_titres" not in etat[v["id"]][self.reseau]:
-                        self.sous_titres(v, vid)
+                    if "sous_titres" not in etat[v["id"]][self.reseau] and self.sous_titres(v, vid) is False:
+                        return print(f"{self.reseau} : limite de Google atteinte pour aujourd'hui, la suite attend", flush=True)
                     try:
                         appel(f"{YT}/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media", appel_fichier(v["miniature"]), {**self.auth, "Content-Type": "image/jpeg"}, "POST")
+                        bloc.pop(self.reseau, None)
                         note(v, self.reseau, miniature="mise")
                     except Refus as e:
                         if re.search(LIMITE, str(e)):
                             return print(f"{v['id']} {self.reseau} : trop de miniatures aujourd'hui, nouvel essai au prochain passage", flush=True)
+                        if "permissions to upload and set custom" in str(e):  # chaîne pas encore vérifiée par téléphone : tout attend, un essai toutes les 3 h
+                            bloc[self.reseau] = maintenant().isoformat(timespec="minutes")
+                            sauve()
+                            return erreurs.append(f"{self.reseau} : {TELEPHONE}")
                         note(v, self.reseau, miniature="refusée")
                         erreurs.append(f"{v['id']} miniature : {e}")
             if time.time() > fin:
@@ -272,6 +282,8 @@ class YouTube:
                 mis.append(code)
             except Refus as e:
                 print(f"{v['id']} sous-titres {code} : {e}", flush=True)
+                if re.search(LIMITE, str(e)) and not mis:
+                    return False
         if mis:
             note(v, self.reseau, sous_titres="mis" if mis == [self.langue] else "mis (" + ", ".join(mis) + ")")
 
