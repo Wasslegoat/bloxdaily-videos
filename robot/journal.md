@@ -20,7 +20,7 @@ Dernier changement : 01/01/2027 à 23:49 (heure de Paris)
 | 04/01 21:30 | MY MOM IS THE WEATHER ⛈️ #shorts | non prévu | non prévu | [programmé le 04/01 à 21:30](https://youtu.be/2wCkn2SO668) |
 | 05/01 10:00 | LE PAPA QUE PERSONNE VEUT 💔 #shorts | [programmé le 05/01 à 10:00](https://youtu.be/6tsDhwRWwcs) | non prévu | non prévu |
 | 05/01 20:30 | J'AI MANGÉ LA LUNE 😭 #shorts | [programmé le 05/01 à 20:30](https://youtu.be/vcPIyrBKBJc) | non prévu | non prévu |
-| 05/01 21:30 | I'M IMMORTAL 😭 #shorts | non prévu | non prévu | à venir |
+| 05/01 21:30 | I'M IMMORTAL 😭 #shorts | non prévu | non prévu | [programmé le 05/01 à 21:30](https://youtu.be/WclgWbCCMT4) |
 | 06/01 10:00 | MA MÈRE EST LA MÉTÉO ⛈️ #shorts | [programmé le 06/01 à 10:00](https://youtu.be/JM1EzKr4V0k) | non prévu | non prévu |
 | 06/01 20:30 | BOUGE PAS 🫵 (surtout ton pouce) #shorts | à venir | non prévu | non prévu |
 | 07/01 10:00 | JE SUIS UN PNJ 😭 (j'ai qu'une phrase) #shorts | à venir | non prévu | non prévu |
