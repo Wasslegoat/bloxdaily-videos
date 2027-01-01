@@ -27,7 +27,7 @@ Dernier changement : 01/01/2027 à 23:49 (heure de Paris)
 | 07/01 20:30 | MA MÈRE EST LE BOSS FINAL 💀 #shorts | à venir | non prévu | non prévu |
 | 08/01 10:00 | Dans cette ville, tu te recharges avec des câlins 🔋 #shorts | à venir | à venir | non prévu |
 | 08/01 20:30 | Dans cette ville, « à table » te fait APPARAÎTRE à table 🍝 #shorts | à venir | à venir | non prévu |
-| 08/01 21:30 | EVERYBODY FORGETS ME 😭 #shorts | non prévu | non prévu | à venir |
+| 08/01 21:30 | EVERYBODY FORGETS ME 😭 #shorts | non prévu | non prévu | [programmé le 08/01 à 21:30](https://youtu.be/JPSZBKSEXv8) |
 | 09/01 01:30 | DON'T SWIPE 😭 #shorts | non prévu | non prévu | à venir |
 | 09/01 10:00 | Dans cette ville, quand tu rigoles, tu DÉCOLLES 😂 #shorts | à venir | à venir | non prévu |
 | 09/01 20:30 | Dans cette ville, ton doudou se bat pour toi la nuit 🧸 #shorts | à venir | à venir | non prévu |
