@@ -194,6 +194,31 @@
   }
  },
  {
+  "id": "v48",
+  "quand": "2027-01-05T20:30",
+  "reseaux": [
+   "youtube"
+  ],
+  "titre": "J'AI MANGÉ LA LUNE 😭 #shorts",
+  "texte": "J'ai mangé la lune 🌕 Elle sentait le fromage. Depuis, mon ventre brille, les chiens me hurlent dessus et la mer me suit partout. Même aux toilettes 🌊\n\nRegarde par ta fenêtre : tu la vois, la lune ? Écris OUI ou NON 👇\n\n#danscetteville #histoire #storytime #animation",
+  "tags": [
+   "dans cette ville",
+   "histoire",
+   "storytime",
+   "animation"
+  ],
+  "video": "ville/v48.mp4",
+  "miniature": "ville/miniatures/v48.jpg",
+  "sous_titres": "ville/srt/v48.srt",
+  "langues": {
+   "en": {
+    "titre": "I ATE THE MOON 😭 #shorts",
+    "texte": "I ate the moon 🌕 It smelled like cheese. Now my belly glows, dogs howl at me and the sea follows me everywhere. Even to the bathroom 🌊\n\nLook out your window: can you see the moon? YES or NO 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v48.en.srt"
+   }
+  }
+ },
+ {
   "id": "v49",
   "quand": "2027-01-06T10:00",
   "reseaux": [
