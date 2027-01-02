@@ -632,23 +632,30 @@
   "sous_titres": "ville/srt/v40_en.srt"
  },
  {
-  "id": "v29",
+  "id": "v56",
   "quand": "2027-01-10T10:00",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, le dimanche, on ÉCHANGE nos parents 🔄 #shorts",
-  "texte": "Dans cette ville, le dimanche, on échange nos parents 🔄 Enzo a tiré le prof. Moi, j'ai eu piscine et frites à volonté. Mais le soir, personne ne m'a rendu ma mère… 😨\n\nTa mère, tu la prêtes ? 🥹 oui ou 🙅 jamais 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "ON M'A LIVRÉ UN PAPI 📦😭 #shorts",
+  "texte": "J'avais commandé une trottinette. On m'a livré un papi 📦 Il craint le froid, il craint la musique et il triche aux cartes 🃏 On avait 14 jours pour le renvoyer. Et puis j'ai lu qui l'avait envoyé 💔\n\nTon papi ou ta mamie, c'est quoi son prénom ? Écris-le… et appelle-le 📞👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v29.mp4",
-  "miniature": "ville/miniatures/v29.jpg",
-  "sous_titres": "ville/srt/v29.srt"
+  "video": "ville/v56.mp4",
+  "miniature": "ville/miniatures/v56.jpg",
+  "sous_titres": "ville/srt/v56.srt",
+  "langues": {
+   "en": {
+    "titre": "I GOT A GRANDPA IN THE MAIL 📦😭 #shorts",
+    "texte": "I ordered a scooter. They delivered a grandpa 📦 He hates the cold, he hates music and he cheats at cards 🃏 We had 14 days to send him back. And then I read who had sent him 💔\n\nWhat's your grandpa's or grandma's name? Type it… then call them 📞👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v56.en.srt"
+   }
+  }
  },
  {
   "id": "v30",
