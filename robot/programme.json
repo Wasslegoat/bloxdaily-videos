@@ -840,23 +840,30 @@
   }
  },
  {
-  "id": "v37",
+  "id": "v64",
   "quand": "2027-01-14T10:00",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, une nuit par an, tes parents ont TON âge 🌙 #shorts",
-  "texte": "Dans cette ville, une nuit par an, tes parents ont ton âge 🌙 À minuit, j'ai trouvé une fille dans ma cuisine. Elle voulait des crêpes. Et elle avait peur du noir… 🥹\n\nTa mère, à ton âge : 🤝 copains ou 💥 jamais ? 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "ON ÉCHANGE NOS MÈRES 😈 (je regrette) #shorts",
+  "texte": "Le dimanche, ici, on échange nos mères 😈 J'ai pris celle d'Enzo : des frites au petit-déj, pas de douche, pas de bonnet. Le paradis… jusqu'à midi 🩹\n\nTa mère, tu l'échanges contre quoi ? Ou jamais ? 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v37.mp4",
-  "miniature": "ville/miniatures/v37.jpg",
-  "sous_titres": "ville/srt/v37.srt"
+  "video": "ville/v64.mp4",
+  "miniature": "ville/miniatures/v64.jpg",
+  "sous_titres": "ville/srt/v64.srt",
+  "langues": {
+   "en": {
+    "titre": "WE TRADED MOMS 😈 (I regret it) #shorts",
+    "texte": "On Sundays, here, we trade moms 😈 I took Enzo's: fries for breakfast, no shower, no hat. Heaven… until noon 🩹\n\nWhat would you trade your mom for? Or never? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v64.en.srt"
+   }
+  }
  },
  {
   "id": "v38",
