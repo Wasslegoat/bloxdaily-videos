@@ -1,9 +1,9 @@
 # Journal du robot
 
-Dernier changement : 02/01/2027 à 14:26 (heure de Paris)
+Dernier changement : 02/01/2027 à 15:52 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
-- Instagram : refusé (400 : API access blocked.)
+- Instagram : refusé (400 : API access blocked. [code 200/5258005])
 - YouTube anglais : branché sur la chaîne Blox Daily Stories
 - Vidéos d'avance : 54, jusqu'au 20/01
 
