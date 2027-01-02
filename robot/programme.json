@@ -568,23 +568,30 @@
   }
  },
  {
-  "id": "v28",
+  "id": "v55",
   "quand": "2027-01-09T20:30",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, ton doudou se bat pour toi la nuit 🧸 #shorts",
-  "texte": "Dans cette ville, la nuit, ton doudou se bat contre tes cauchemars 🧸 C'est pour ça qu'il s'abîme. Et moi, à dix ans, j'ai mis le mien dans un carton… 💔\n\nLe tien, il s'appelait comment ? 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "JE PEUX PAS DIRE NON 😭 (j'ai 3 crocodiles) #shorts",
+  "texte": "Je peux pas dire non. Ça sort pas 😭 J'ai fini les brocolis d'Enzo, j'ai lavé les toilettes, et j'ai 3 crocodiles dans ma chambre 🐊 Et puis Maya m'a posé une seule question 💛\n\nEntraîne-toi : écris juste « NON » 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v28.mp4",
-  "miniature": "ville/miniatures/v28.jpg",
-  "sous_titres": "ville/srt/v28.srt"
+  "video": "ville/v55.mp4",
+  "miniature": "ville/miniatures/v55.jpg",
+  "sous_titres": "ville/srt/v55.srt",
+  "langues": {
+   "en": {
+    "titre": "I CAN'T SAY NO 😭 (I have 3 crocodiles) #shorts",
+    "texte": "I can't say no. It won't come out 😭 I ate Enzo's broccoli, I cleaned the toilets, and I have 3 crocodiles in my room 🐊 And then Maya asked me just one question 💛\n\nPractice: just type NO 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v55.en.srt"
+   }
+  }
  },
  {
   "id": "v42_en",
