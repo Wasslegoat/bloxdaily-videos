@@ -121,12 +121,23 @@ function top5() {
 }
 
 function monnaie() {
-  const en = S.ch === "en", n = D.abonnes.at(-1)[1];
-  const jauge = (nom, val, part, c1, a, b) => `<div class="jauge"><div class="l"><span>${nom}</span><span>${val}</span></div><div class="piste">${part ? `<i style="width:${part}%"></i>` : ""}<u style="left:${c1}%"></u></div><div class="rep" style="display:grid;grid-template-columns:${c1}fr ${100 - c1}fr;text-align:end"><span><b>${a[0]}</b>${a[1]}</span><span><b>${b[0]}</b>${b[1]}</span></div></div>`;
+  const en = S.ch === "en", n = D.abonnes.at(-1)[1], M = 1e6, fin = new Date(MNT - 90 * 864e5);
+  const shorts = D.sorties.filter(v => v.duree <= 180 && T(v.quand) >= fin).reduce((a, v) => a + v.vues, 0);
+  const gros = x => x >= M ? `${x / M} millions` : nf(x);
+  // val : le chiffre d'aujourd'hui, ou null ; a : repère des dons, b : repère de la pub
+  const jauge = (nom, val, a, b, vide = "pas disponible") => {
+    const r = a / b * 100, tot = r < 30;
+    return `<div class="jauge"><p class="nom">${nom}</p><p class="val">${val === null ? vide : `<b>${nf(val)}</b> sur ${gros(b)}`}</p>
+      <div class="piste">${val ? `<i style="width:${Math.min(100, val / b * 100)}%"></i>` : ""}<u style="left:${r}%"></u></div>
+      <div class="rep"><span style="${tot ? `margin-left:${r}%` : `width:${r}%;text-align:end`}"><b>${gros(a)}</b>dons et abonnements</span><span><b>${gros(b)}</b>pub</span></div></div>`;
+  };
   $("#monnaie").innerHTML = `<h2>Vers la monétisation</h2><p class="qui">${puceCh(en ? "en" : "fr")}${NOM[en ? "en" : "fr"]}</p>
-    ${jauge("Abonnés", en ? "pas disponible" : `<b>${nf(n)}</b> sur ${nf(1000)}`, en ? 0 : n / 10, 50, ["500", "dons et abonnements"], [nf(1000), "pub"])}
-    ${jauge("Heures vues en un an", "pas disponible", 0, 37.5, [nf(3000), "dons et abonnements"], [nf(8000), "pub"])}
-    <p class="info">Règle de YouTube à partir du 1er février 2027. On peut remplacer les ${nf(8000)} heures par 20 millions de vues de shorts en 90 jours. Jusqu'au 31 janvier, c'est encore ${nf(4000)} heures ou 10 millions.</p>`;
+    <div class="m1">${jauge("Tes abonnés", en ? null : n, 500, 1000)}</div>
+    <div class="m2"><p class="soit">Et l'un des deux :</p>
+    ${jauge("Heures vues sur tes films, en un an", null, 3000, 8000, "pas disponible dans la maquette")}
+    ${jauge("Vues de tes shorts, en 90 jours", en ? null : shorts, 3 * M, 20 * M)}</div>
+    <div class="mi"><p class="info">Les heures passées sur tes shorts ne comptent pas, seulement celles des films. YouTube ne garde que les vues « qualifiées » : son chiffre à lui est dans YouTube Studio, onglet Revenus, et il peut être plus petit.</p>
+    <p class="info">Règle de YouTube à partir du 1er février 2027. Jusqu'au 31 janvier, la pub demande ${nf(4000)} heures ou 10 millions de vues.</p></div>`;
 }
 
 // ---------- calendrier ----------
@@ -273,7 +284,7 @@ document.addEventListener("click", e => { const b = e.target.closest("main [data
 
 // ---------- écrans ----------
 const LISTES = {
-  videos: [["Toutes tes vidéos", "Version 1", "À trier par vues, likes, commentaires ou date."], ["Où les gens partent", "Version 1", "La seconde et la phrase où ils décrochent, et le taux de clic de la miniature."], ["Shorts à transformer en film", "Version 1", "Ceux qui ont le mieux marché."]],
+  videos: [["Toutes tes vidéos", "Version 1", "À trier par vues, likes, commentaires ou date."], ["Où les gens partent", "Version 1", "La seconde et la phrase où ils décrochent. Le taux de clic de la miniature demande une autorisation de plus."], ["Shorts à transformer en film", "Version 1", "Ceux qui ont le mieux marché."]],
   commentaires: [["Tous les commentaires", "Version 1", "Ceux des deux chaînes au même endroit. Tu réponds depuis l'appli."], ["Ce que ton public réclame", "Version 1", "Les demandes qui reviennent le plus, tout en haut."]],
   plus: [["Le robot", "Version 2", "Ce qu'il a appris, ce qu'il va tester. Le mettre en pause, relancer une vidéo."], ["Alertes", "Version 2", "Une vidéo décolle, ou le robot a un problème."], ["Mon public", "Version 2", "Les pays, les âges, et tes deux chaînes côte à côte."], ["Discuter avec Claude", "Version 3", "Il connaît tes chiffres, tes vidéos et les leçons du robot."], ["Idées", "Version 3", "Tu notes ou tu dictes. Et ce qui explose chez les autres chaînes."], ["Widget", "Version 3", "Les vues du jour sur l'écran de ton téléphone."], ["Revenus", "Plus tard", "Une fois tes chaînes monétisées."]],
 };
