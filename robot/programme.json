@@ -994,6 +994,27 @@
   "sous_titres": "ville/srt/v57_en.srt"
  },
  {
+  "id": "film_reset_en",
+  "quand": "2027-01-13T23:00",
+  "reseaux": [
+   "youtube_en"
+  ],
+  "titre": "In this town, EVERYONE has a RESTART button… EXCEPT ME",
+  "texte": "In this town, everyone has a button on their heart. You press it, and your day starts over. Only once in your life.\nMine is already dead. Since I was three days old. Tonight, I found out why… and at midnight, I forget everything.\n\n👇 At the end, he's going to forget the whole story. Remind him in one sentence, in the comments.\n🔴 And who do you think… PRESSED IT?\n\n0:00 Everyone has a RESTART button\n0:28 The rules of the button\n1:29 Why nobody says goodbye\n1:57 My dead button\n2:28 The box under the clock\n2:53 The three tickets\n4:13 What the whole town heard\n4:50 3,652 buttons\n5:33 One is missing\n5:59 That night, again\n6:25 Tonight, before midnight\n7:17 Midnight\n\n▶️ Same town: the film about the price is on the channel. That's where \"minus one\" comes from.\n\nStory, characters and images: original creation by Blox Daily Stories.\nMusic: FreePD.com (CC0).\nSynthetic voices: Kokoro (Apache 2.0).\n\n#story #animation #inthistown",
+  "tags": [
+   "in this town",
+   "story",
+   "animation",
+   "storytime",
+   "animated story",
+   "restart button",
+   "time travel"
+  ],
+  "video": "long/reset_en.mp4",
+  "miniature": "long/reset_en.jpg",
+  "sous_titres": "long/srt/reset_en.srt"
+ },
+ {
   "id": "v64_en",
   "quand": "2027-01-14T01:30",
   "reseaux": [
