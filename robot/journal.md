@@ -1,11 +1,11 @@
 # Journal du robot
 
-Dernier changement : 02/01/2027 à 09:22 (heure de Paris)
+Dernier changement : 02/01/2027 à 10:40 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
 - Instagram : branché sur le compte bloxdaily_official
 - YouTube anglais : branché sur la chaîne Blox Daily Stories
-- Vidéos d'avance : 54, jusqu'au 20/01
+- Vidéos d'avance : 53, jusqu'au 20/01
 
 À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
