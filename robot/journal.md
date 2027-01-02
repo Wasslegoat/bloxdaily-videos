@@ -1,11 +1,11 @@
 # Journal du robot
 
-Dernier changement : 02/01/2027 à 02:12 (heure de Paris)
+Dernier changement : 02/01/2027 à 05:57 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
 - Instagram : branché sur le compte bloxdaily_official
 - YouTube anglais : branché sur la chaîne Blox Daily Stories
-- Vidéos d'avance : 38, jusqu'au 14/01
+- Vidéos d'avance : 53, jusqu'au 20/01
 
 À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
@@ -41,11 +41,26 @@ Dernier changement : 02/01/2027 à 02:12 (heure de Paris)
 | 10/01 01:30 | If you swallow, she hears you 👂😱 #shorts | non prévu | non prévu | [programmé le 10/01 à 01:30](https://youtu.be/cP4SKxflJRg) |
 | 10/01 10:00 | ON M'A LIVRÉ UN PAPI 📦😭 #shorts | à venir | à venir | non prévu |
 | 10/01 20:30 | MON DOUBLE EST MIEUX QUE MOI 😡 #shorts | à venir | à venir | non prévu |
+| 10/01 21:30 | MY DOG TALKS 1 MINUTE A YEAR 🐶😭 #shorts | non prévu | non prévu | à venir |
+| 11/01 01:30 | I SOLD MY LITTLE SISTER 😭 ($2) #shorts | non prévu | non prévu | à venir |
 | 11/01 10:00 | MON CHIEN PARLE 1 MINUTE PAR AN 🐶😭 #shorts | à venir | à venir | non prévu |
 | 11/01 20:30 | J'AI TROUVÉ LE BOUTON PAUSE ⏸️😱 #shorts | à venir | à venir | non prévu |
+| 11/01 21:30 | I HAVE 1% LEFT 🪫😭 #shorts | non prévu | non prévu | à venir |
+| 12/01 01:30 | THE MONSTER UNDER MY BED IS SCARED OF ME 😱 #shorts | non prévu | non prévu | à venir |
 | 12/01 10:00 | CE SOIR, MA MÈRE A 10 ANS 😱 #shorts | à venir | à venir | non prévu |
 | 12/01 20:30 | J'AI REÇU UNE LETTRE DE MOI À 80 ANS 😭 #shorts | à venir | à venir | non prévu |
-| 13/01 10:00 | Dans cette ville, les bébés PARLENT… jusqu'à 1 an 👶 #shorts | à venir | à venir | non prévu |
+| 12/01 21:30 | TONIGHT, MY MOM IS 10 YEARS OLD 😱 #shorts | non prévu | non prévu | à venir |
+| 13/01 01:30 | COUNT THE DOORS WITH ME 🚪 (there's one too many) #shorts | non prévu | non prévu | à venir |
+| 13/01 10:00 | IL ME RESTE 1 % 🪫😭 #shorts | à venir | à venir | non prévu |
 | 13/01 20:30 | MON DOUDOU SE BAT LA NUIT 🧸⚔️ #shorts | à venir | à venir | non prévu |
-| 14/01 10:00 | Dans cette ville, une nuit par an, tes parents ont TON âge 🌙 #shorts | à venir | à venir | non prévu |
-| 14/01 20:30 | Dans cette ville, « à table »… LA SUITE 🍝 #shorts | à venir | à venir | non prévu |
+| 13/01 21:30 | MY DOUBLE IS BETTER THAN ME 😡 #shorts | non prévu | non prévu | à venir |
+| 14/01 01:30 | WE TRADED MOMS 😈 (I regret it) #shorts | non prévu | non prévu | à venir |
+| 14/01 10:00 | ON ÉCHANGE NOS MÈRES 😈 (je regrette) #shorts | à venir | à venir | non prévu |
+| 14/01 20:30 | MA SŒUR A 6 MOIS ET ELLE PARLE 👶😱 #shorts | à venir | à venir | non prévu |
+| 14/01 21:30 | MY TEDDY BEAR FIGHTS AT NIGHT 🧸⚔️ #shorts | non prévu | non prévu | à venir |
+| 15/01 01:30 | I FOUND THE PAUSE BUTTON ⏸️😱 #shorts | non prévu | non prévu | à venir |
+| 15/01 21:30 | MY SISTER IS 6 MONTHS OLD AND SHE TALKS 👶😱 #shorts | non prévu | non prévu | à venir |
+| 16/01 01:30 | I GOT A GRANDPA IN THE MAIL 📦😭 #shorts | non prévu | non prévu | à venir |
+| 16/01 21:30 | I CAN'T SAY NO 😭 (I have 3 crocodiles) #shorts | non prévu | non prévu | à venir |
+| 17/01 01:30 | I GOT A LETTER FROM ME AT 80 😭 #shorts | non prévu | non prévu | à venir |
+| 20/01 21:30 | What if YOUR WHOLE TOWN was pretending you're WEAK? | non prévu | non prévu | à venir |
