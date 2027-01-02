@@ -1042,5 +1042,24 @@
     "sous_titres": "ville/srt/v65.en.srt"
    }
   }
+ },
+ {
+  "id": "v63_en",
+  "quand": "2027-01-14T21:30",
+  "reseaux": [
+   "youtube_en"
+  ],
+  "titre": "MY TEDDY BEAR FIGHTS AT NIGHT 🧸⚔️ #shorts",
+  "texte": "Every morning, my teddy bear is all beat up. And I never have nightmares. Weird, right? 🧸 So last night, I pretended to sleep… and at midnight, he put a pot on his head ⚔️\n\nWhat's your teddy's name? 👇\n\n#inthistown #story #storytime #animation",
+  "tags": [
+   "in this town",
+   "story",
+   "storytime",
+   "animation",
+   "funny story"
+  ],
+  "video": "ville/v63_en.mp4",
+  "miniature": "ville/miniatures/v63_en.jpg",
+  "sous_titres": "ville/srt/v63_en.srt"
  }
 ]
