@@ -1,0 +1,9 @@
+{
+ "releve": "2027-01-02, lu dans Metricool",
+ "reels": ["2027-01-02T10:00", "2027-01-02T20:30", "2027-01-03T10:00", "2027-01-03T20:30", "2027-01-04T10:00", "2027-01-04T20:30", "2027-01-05T10:00", "2027-01-05T20:30", "2027-01-06T10:00", "2027-01-06T20:30", "2027-01-07T10:00", "2027-01-07T20:30"],
+ "films": [
+  {"id": "film_prix", "quand": "2027-01-06T16:00", "titre": "Dans cette ville, TOUT LE MONDE a un prix sur la tête… et moi, ZÉRO", "miniature": "long/prix.jpg", "texte": "Dans cette ville, tout le monde a un prix au-dessus de la tête. La boulangère : douze mille. Maya : un million. Et moi… zéro.\nCe soir, à 20 heures, tous les zéros doivent partir. Sauf si quelqu'un paie pour les garder."},
+  {"id": "film_bouton", "quand": "2027-01-13T16:00", "titre": "Dans cette ville, TOUT LE MONDE a un bouton RECOMMENCER… SAUF MOI", "miniature": "long/bouton.jpg", "texte": "Dans cette ville, tout le monde a un bouton sur le cœur. Tu appuies, et ta journée recommence. Une seule fois dans ta vie.\nLe mien est déjà éteint. Depuis que j'ai trois jours. Ce soir, j'ai compris pourquoi… et à minuit, j'oublie tout."}
+ ],
+ "abonnes": [["2026-12-26", 39], ["2026-12-29", 79], ["2027-01-02T15:51", 124]]
+}
