@@ -26,7 +26,7 @@ Dernier changement : 02/01/2027 à 12:36 (heure de Paris)
 | 06/01 10:00 | MA MÈRE EST LA MÉTÉO ⛈️ #shorts | [programmé le 06/01 à 10:00](https://youtu.be/JM1EzKr4V0k) | non prévu | non prévu |
 | 06/01 20:30 | BOUGE PAS 🫵 (surtout ton pouce) #shorts | [programmé le 06/01 à 20:30](https://youtu.be/NzcTf2rL5DE) | non prévu | non prévu |
 | 06/01 21:30 | MY MOM IS THE FINAL BOSS 💀 #shorts | non prévu | non prévu | [programmé le 06/01 à 21:30](https://youtu.be/qk7A0wbz-LE) |
-| 07/01 01:30 | I'M AN NPC 😭 (I only have one line) #shorts | non prévu | non prévu | à venir |
+| 07/01 01:30 | I'M AN NPC 😭 (I only have one line) #shorts | non prévu | non prévu | [programmé le 07/01 à 01:30](https://youtu.be/7zJXY73kpmk) |
 | 07/01 10:00 | JE SUIS UN PNJ 😭 (j'ai qu'une phrase) #shorts | [programmé le 07/01 à 10:00](https://youtu.be/dFc7odMUIO8) | non prévu | non prévu |
 | 07/01 20:30 | MA MÈRE EST LE BOSS FINAL 💀 #shorts | [programmé le 07/01 à 20:30](https://youtu.be/Y4FEINmqsfI) | non prévu | non prévu |
 | 07/01 21:30 | THE DAD NOBODY WANTS 💔 #shorts | non prévu | non prévu | [programmé le 07/01 à 21:30](https://youtu.be/kEvTrAASRu4) |
