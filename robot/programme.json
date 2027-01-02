@@ -710,23 +710,30 @@
   }
  },
  {
-  "id": "v32",
+  "id": "v59",
   "quand": "2027-01-11T20:30",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, on a tous un BOUTON PAUSE dans le dos ⏸️ #shorts",
-  "texte": "Dans cette ville, tout le monde a un bouton pause dans le dos ⏸️ Moi, j'appuie sur ma mère pour jouer tranquille. Et hier, j'ai trouvé le compteur du mien… 😨\n\nTu mettrais qui sur pause ? 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "J'AI TROUVÉ LE BOUTON PAUSE ⏸️😱 #shorts",
+  "texte": "Clic. Plus rien bouge ⏸️ Contrôle de maths, cantine, ballon dans la tête : j'ai tout mis sur pause. Et dimanche soir, j'ai appuyé pour que lundi arrive jamais. Sauf que… il marchait plus 💔\n\nToi, tu mettrais pause à quel moment ? 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v32.mp4",
-  "miniature": "ville/miniatures/v32.jpg",
-  "sous_titres": "ville/srt/v32.srt"
+  "video": "ville/v59.mp4",
+  "miniature": "ville/miniatures/v59.jpg",
+  "sous_titres": "ville/srt/v59.srt",
+  "langues": {
+   "en": {
+    "titre": "I FOUND THE PAUSE BUTTON ⏸️😱 #shorts",
+    "texte": "Click. Nothing moves ⏸️ Math test, cafeteria, a ball to the head: I paused everything. And Sunday night, I pressed it so Monday would never come. Except… it was broken 💔\n\nWhen would you press pause? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v59.en.srt"
+   }
+  }
  },
  {
   "id": "v33",
