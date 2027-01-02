@@ -1156,5 +1156,26 @@
   "video": "ville/v61_en.mp4",
   "miniature": "ville/miniatures/v61_en.jpg",
   "sous_titres": "ville/srt/v61_en.srt"
+ },
+ {
+  "id": "film_plume_en",
+  "quand": "2027-01-20T21:30",
+  "reseaux": [
+   "youtube_en"
+  ],
+  "titre": "What if YOUR WHOLE TOWN was pretending you're WEAK?",
+  "texte": "In this town, you're the weakest person. The school door won't even move when you push it. Your four-year-old cousin beats you at arm wrestling. The whole town calls you Feather.\nAnd last night, behind the school, you found a door snapped in half. And right in the middle… the shape of your hand.\n\n⏱️ 1,439 people. 1,440 minutes in a day. At the end, one minute is missing: yours.\n👇 Write your time in the comments (like 9:07). Every minute is held by someone.\n\n0:00 The weakest person in town\n0:29 Feather's life\n1:48 The 11 PM truck\n2:21 The notebook: the Feather rules\n2:56 One bus, one finger\n3:34 The hand in the pocket\n4:24 The secret training\n5:23 The gray man\n6:59 Down below\n8:21 One minute each\n9:40 Rule #100\n\nStory, characters and images: original creation by Blox Daily Stories.\nMusic: FreePD.com (CC0).\nSynthetic voices: Kokoro (Apache 2.0).\n\n#story #animation #inthistown",
+  "tags": [
+   "in this town",
+   "story",
+   "animation",
+   "storytime",
+   "animated story",
+   "what if",
+   "secret superpower"
+  ],
+  "video": "long/plume_en.mp4",
+  "miniature": "long/plume_en.jpg",
+  "sous_titres": "long/srt/plume_en.srt"
  }
 ]
