@@ -1,11 +1,11 @@
 # Journal du robot
 
-Dernier changement : 02/01/2027 à 15:52 (heure de Paris)
+Dernier changement : 02/01/2027 à 19:04 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
 - Instagram : refusé (400 : API access blocked. [code 200/5258005])
 - YouTube anglais : branché sur la chaîne Blox Daily Stories
-- Vidéos d'avance : 54, jusqu'au 20/01
+- Vidéos d'avance : 55, jusqu'au 20/01
 
 À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
@@ -55,6 +55,7 @@ Dernier changement : 02/01/2027 à 15:52 (heure de Paris)
 | 13/01 10:00 | IL ME RESTE 1 % 🪫😭 #shorts | à venir | à venir | non prévu |
 | 13/01 20:30 | MON DOUDOU SE BAT LA NUIT 🧸⚔️ #shorts | à venir | à venir | non prévu |
 | 13/01 21:30 | MY DOUBLE IS BETTER THAN ME 😡 #shorts | non prévu | non prévu | à venir |
+| 13/01 23:00 | In this town, EVERYONE has a RESTART button… EXCEPT ME | non prévu | non prévu | à venir |
 | 14/01 01:30 | WE TRADED MOMS 😈 (I regret it) #shorts | non prévu | non prévu | à venir |
 | 14/01 10:00 | ON ÉCHANGE NOS MÈRES 😈 (je regrette) #shorts | à venir | à venir | non prévu |
 | 14/01 20:30 | MA SŒUR A 6 MOIS ET ELLE PARLE 👶😱 #shorts | à venir | à venir | non prévu |
