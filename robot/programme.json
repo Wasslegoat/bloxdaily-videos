@@ -684,23 +684,30 @@
   }
  },
  {
-  "id": "v31",
+  "id": "v58",
   "quand": "2027-01-11T10:00",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, chaque secret devient une PIERRE 🎒 #shorts",
-  "texte": "Dans cette ville, chaque secret devient une pierre dans ton sac 🎒 Celui de ma mère est énorme. Alors cette nuit, je l'ai ouvert… 😳\n\nT'as combien de pierres dans ton sac ? Juste le chiffre 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "MON CHIEN PARLE 1 MINUTE PAR AN 🐶😭 #shorts",
+  "texte": "Une minute par an, mon chien parle. Pas une de plus ⏱️ J'avais 40 questions. Lui, il avait une liste 🐶 Il restait 10 secondes et j'en avais posé aucune… alors j'ai choisi la plus importante 💛\n\nEt ton animal, en une minute, il te dirait quoi ? 🐾👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v31.mp4",
-  "miniature": "ville/miniatures/v31.jpg",
-  "sous_titres": "ville/srt/v31.srt"
+  "video": "ville/v58.mp4",
+  "miniature": "ville/miniatures/v58.jpg",
+  "sous_titres": "ville/srt/v58.srt",
+  "langues": {
+   "en": {
+    "titre": "MY DOG TALKS 1 MINUTE A YEAR 🐶😭 #shorts",
+    "texte": "One minute a year, my dog talks. Not one more ⏱️ I had 40 questions. He had a list 🐶 There were 10 seconds left and I hadn't asked a single one… so I picked the most important 💛\n\nIf your pet had one minute, what would they say? 🐾👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v58.en.srt"
+   }
+  }
  },
  {
   "id": "v32",
