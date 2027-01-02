@@ -542,23 +542,30 @@
   "sous_titres": "ville/srt/v41_en.srt"
  },
  {
-  "id": "v27",
+  "id": "v54",
   "quand": "2027-01-09T10:00",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, quand tu rigoles, tu DÉCOLLES 😂 #shorts",
-  "texte": "Dans cette ville, quand tu rigoles, tu décolles du sol 😂 Enzo a pété en plein contrôle : toute la classe au plafond. Mais ma mère, elle n'a pas décollé depuis deux ans… 🥹\n\nÉcris « haha » : chaque haha la fait monter un peu 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "COMPTE LES PORTES AVEC MOI 🚪 (y en a une de trop) #shorts",
+  "texte": "Dans ma maison, y a 6 portes. Compte avec moi 🚪 Sauf que ce matin… y en avait 7. Petite. Rouge. Au fond du couloir. Et personne la voit, sauf moi… et toi 👁️\n\nLève les yeux et compte tes portes. Écris ton nombre… et recompte demain matin 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v27.mp4",
-  "miniature": "ville/miniatures/v27.jpg",
-  "sous_titres": "ville/srt/v27.srt"
+  "video": "ville/v54.mp4",
+  "miniature": "ville/miniatures/v54.jpg",
+  "sous_titres": "ville/srt/v54.srt",
+  "langues": {
+   "en": {
+    "titre": "COUNT THE DOORS WITH ME 🚪 (there's one too many) #shorts",
+    "texte": "In my house, there are 6 doors. Count with me 🚪 Except this morning… there were 7. Small. Red. At the end of the hallway. And nobody can see it, except me… and you 👁️\n\nLook up and count your doors. Type your number… and count again tomorrow 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v54.en.srt"
+   }
+  }
  },
  {
   "id": "v28",
