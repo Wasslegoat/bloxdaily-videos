@@ -866,22 +866,29 @@
   }
  },
  {
-  "id": "v38",
+  "id": "v65",
   "quand": "2027-01-14T20:30",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, « à table »… LA SUITE 🍝 #shorts",
-  "texte": "La suite 🍝 Dans cette ville, quand on crie « à table », tu apparais. Vous avez crié… tous en même temps. J'ai fait toutes les tables, sauf la mienne 😨\n\nCe soir, c'est toi qui l'appelles. Écris « FAIT » quand c'est bon ❤️👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "MA SŒUR A 6 MOIS ET ELLE PARLE 👶😱 #shorts",
+  "texte": "Ma sœur a 6 mois. Et elle parle 👶 Ici, les bébés savent tout… jusqu'à leur premier anniversaire. À minuit, elle oubliera tous les mots. Alors j'ai posé LA question : y a quoi, avant ? 💛\n\nC'était quoi, ton premier mot ? Demande à tes parents 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v38.mp4",
-  "miniature": "ville/miniatures/v38.jpg",
-  "sous_titres": "ville/srt/v38.srt"
+  "video": "ville/v65.mp4",
+  "miniature": "ville/miniatures/v65.jpg",
+  "sous_titres": "ville/srt/v65.srt",
+  "langues": {
+   "en": {
+    "titre": "MY SISTER IS 6 MONTHS OLD AND SHE TALKS 👶😱 #shorts",
+    "texte": "My sister is 6 months old. And she talks 👶 Here, babies know everything… until their first birthday. At midnight, she'll forget every word. So I asked THE question: what is there, before? 💛\n\nWhat was your first word? Ask your parents 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v65.en.srt"
+   }
+  }
  }
 ]
