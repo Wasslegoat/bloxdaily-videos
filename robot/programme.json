@@ -762,23 +762,30 @@
   }
  },
  {
-  "id": "v34",
+  "id": "v61",
   "quand": "2027-01-12T20:30",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, tu dis pardon… et ça se répare 🩹 #shorts",
-  "texte": "Dans cette ville, quand tu casses un truc, tu dis pardon et ça se répare 🩹 Mais mardi, dans la cuisine, j'ai dit pardon… et rien ne s'est réparé 💔\n\nEnvoie ça à quelqu'un qui doit l'entendre 📲 C'était pas ta faute ❤️\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "J'AI REÇU UNE LETTRE DE MOI À 80 ANS 😭 #shorts",
+  "texte": "Cette lettre, c'est moi qui l'ai écrite. Moi… à 80 ans 👴 Un : mange pas le yaourt du fond du frigo. Deux : garde Enzo. Et quatre, le seul qui compte… c'est ce soir 💔\n\nToi, à 80 ans, tu te dirais quoi ? 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v34.mp4",
-  "miniature": "ville/miniatures/v34.jpg",
-  "sous_titres": "ville/srt/v34.srt"
+  "video": "ville/v61.mp4",
+  "miniature": "ville/miniatures/v61.jpg",
+  "sous_titres": "ville/srt/v61.srt",
+  "langues": {
+   "en": {
+    "titre": "I GOT A LETTER FROM ME AT 80 😭 #shorts",
+    "texte": "This letter, I'm the one who wrote it. Me… at 80 👴 One: don't eat the yogurt at the back of the fridge. Two: keep Enzo. And four, the only one that matters… is tonight 💔\n\nYou, at 80, what would you tell yourself? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v61.en.srt"
+   }
+  }
  },
  {
   "id": "v35",
