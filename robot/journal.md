@@ -35,7 +35,7 @@ Dernier changement : 02/01/2027 à 12:36 (heure de Paris)
 | 08/01 20:30 | LE MONSTRE SOUS MON LIT A PEUR DE MOI 😱 #shorts | [programmé le 08/01 à 20:30](https://youtu.be/11Y1z3Dh7CY) | à venir | non prévu |
 | 08/01 21:30 | EVERYBODY FORGETS ME 😭 #shorts | non prévu | non prévu | [programmé le 08/01 à 21:30](https://youtu.be/JPSZBKSEXv8) |
 | 09/01 01:30 | DON'T SWIPE 😭 #shorts | non prévu | non prévu | [programmé le 09/01 à 01:30](https://youtu.be/ppD1UzluAFo) |
-| 09/01 10:00 | COMPTE LES PORTES AVEC MOI 🚪 (y en a une de trop) #shorts | à venir | à venir | non prévu |
+| 09/01 10:00 | COMPTE LES PORTES AVEC MOI 🚪 (y en a une de trop) #shorts | [programmé le 09/01 à 10:00](https://youtu.be/vAjUSQWeUrA) | à venir | non prévu |
 | 09/01 20:30 | JE PEUX PAS DIRE NON 😭 (j'ai 3 crocodiles) #shorts | à venir | à venir | non prévu |
 | 09/01 21:30 | DON'T SMILE 😐 (it makes you older) #shorts | non prévu | non prévu | [programmé le 09/01 à 21:30](https://youtu.be/0uAP6tLpbqY) |
 | 10/01 01:30 | If you swallow, she hears you 👂😱 #shorts | non prévu | non prévu | [programmé le 10/01 à 01:30](https://youtu.be/cP4SKxflJRg) |
