@@ -1,11 +1,11 @@
 # Journal du robot
 
-Dernier changement : 02/01/2027 à 05:57 (heure de Paris)
+Dernier changement : 02/01/2027 à 08:50 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
 - Instagram : branché sur le compte bloxdaily_official
 - YouTube anglais : branché sur la chaîne Blox Daily Stories
-- Vidéos d'avance : 53, jusqu'au 20/01
+- Vidéos d'avance : 54, jusqu'au 20/01
 
 À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
@@ -63,4 +63,5 @@ Dernier changement : 02/01/2027 à 05:57 (heure de Paris)
 | 16/01 01:30 | I GOT A GRANDPA IN THE MAIL 📦😭 #shorts | non prévu | non prévu | à venir |
 | 16/01 21:30 | I CAN'T SAY NO 😭 (I have 3 crocodiles) #shorts | non prévu | non prévu | à venir |
 | 17/01 01:30 | I GOT A LETTER FROM ME AT 80 😭 #shorts | non prévu | non prévu | à venir |
+| 20/01 16:00 | Et si TOUTE LA VILLE faisait semblant de te trouver FAIBLE ? | à venir | non prévu | non prévu |
 | 20/01 21:30 | What if YOUR WHOLE TOWN was pretending you're WEAK? | non prévu | non prévu | à venir |
