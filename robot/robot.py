@@ -16,6 +16,7 @@ YT = os.environ.get("ROBOT_YT", "https://www.googleapis.com")
 IG = os.environ.get("ROBOT_IG", "https://graph.instagram.com")  # ancien branchement, encore valable
 IG_NEUF = os.environ.get("ROBOT_IG_NEUF", "https://graph.facebook.com/v27.0")  # « Unified login », le seul ouvert aux nouvelles applications
 FICHIERS = os.environ.get("ROBOT_FICHIERS", "https://raw.githubusercontent.com/Wasslegoat/bloxdaily-videos/main")
+FICHIERS2 = os.environ.get("ROBOT_FICHIERS2", "https://raw.githubusercontent.com/Wasslegoat/bloxdaily-videos-2/main")  # deuxième espace : chemins « espace2/… »
 PAUSE = float(os.environ.get("ROBOT_PAUSE", "15"))
 CHAINE, COMPTE = "UCJJcIKvYoEs05HFdgs5bVxQ", "bloxdaily_official"  # garde-fou : jamais sur un autre compte
 CHAINE_EN, NOM_EN = os.environ.get("ROBOT_CHAINE_EN", ""), "bloxdailystories"  # chaîne anglaise : trouvée par son nom si son identifiant n'est pas rempli
@@ -292,9 +293,14 @@ class YouTube:
             note(v, self.reseau, sous_titres="mis" if mis == [self.langue] else "mis (" + ", ".join(mis) + ")")
 
 
+def adresse(chemin):
+    """Adresse en ligne d'un fichier : premier espace, ou deuxième s'il commence par « espace2/ »."""
+    return f"{FICHIERS2}/{chemin[8:]}" if chemin.startswith("espace2/") else f"{FICHIERS}/{chemin}"
+
+
 def appel_fichier(chemin):
     try:
-        with urllib.request.urlopen(f"{FICHIERS}/{chemin}", timeout=300) as r:
+        with urllib.request.urlopen(adresse(chemin), timeout=300) as r:
             return r.read()
     except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
         raise Refus(f"fichier {chemin} introuvable ({getattr(e, 'code', type(e).__name__)})") from None
@@ -337,7 +343,7 @@ class Instagram:
 
     def prepare(self, v):
         """Instagram va chercher la vidéo et la prépare. Rien n'est encore visible."""
-        c = self.ecrit(f"{self.id}/media", media_type="REELS", video_url=f"{FICHIERS}/{v['video']}", cover_url=f"{FICHIERS}/{v['miniature']}",
+        c = self.ecrit(f"{self.id}/media", media_type="REELS", video_url=adresse(v["video"]), cover_url=adresse(v["miniature"]),
                        caption=v["texte"], share_to_feed="true", is_ai_generated="true")["id"]
         for _ in range(60):
             s = self.lit(c, fields="status_code,status")
