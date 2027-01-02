@@ -1,11 +1,11 @@
 # Journal du robot
 
-Dernier changement : 02/01/2027 à 12:38 (heure de Paris)
+Dernier changement : 02/01/2027 à 14:26 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
-- Instagram : branché sur le compte bloxdaily_official
+- Instagram : refusé (400 : API access blocked.)
 - YouTube anglais : branché sur la chaîne Blox Daily Stories
-- Vidéos d'avance : 53, jusqu'au 20/01
+- Vidéos d'avance : 54, jusqu'au 20/01
 
 À lire aussi : [ce que le robot a appris](lecons.md) et [ce qui marche chez les autres](veille.md).
 
@@ -26,6 +26,7 @@ Dernier changement : 02/01/2027 à 12:38 (heure de Paris)
 | 06/01 10:00 | MA MÈRE EST LA MÉTÉO ⛈️ #shorts | [programmé le 06/01 à 10:00](https://youtu.be/JM1EzKr4V0k) | non prévu | non prévu |
 | 06/01 20:30 | BOUGE PAS 🫵 (surtout ton pouce) #shorts | [programmé le 06/01 à 20:30](https://youtu.be/NzcTf2rL5DE) | non prévu | non prévu |
 | 06/01 21:30 | MY MOM IS THE FINAL BOSS 💀 #shorts | non prévu | non prévu | [programmé le 06/01 à 21:30](https://youtu.be/qk7A0wbz-LE) |
+| 06/01 23:00 | In this town, EVERYONE has a price on their head… mine is ZERO | non prévu | non prévu | à venir |
 | 07/01 01:30 | I'M AN NPC 😭 (I only have one line) #shorts | non prévu | non prévu | [programmé le 07/01 à 01:30](https://youtu.be/7zJXY73kpmk) |
 | 07/01 10:00 | JE SUIS UN PNJ 😭 (j'ai qu'une phrase) #shorts | [programmé le 07/01 à 10:00](https://youtu.be/dFc7odMUIO8) | non prévu | non prévu |
 | 07/01 20:30 | MA MÈRE EST LE BOSS FINAL 💀 #shorts | [programmé le 07/01 à 20:30](https://youtu.be/Y4FEINmqsfI) | non prévu | non prévu |
