@@ -1,0 +1,35 @@
+name: Appli BloxDaily
+on:
+  push:
+    branches: ["claude/gracious-brown-7qpnn6"]
+    paths: [".github/workflows/appli.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: appli
+  cancel-in-progress: false
+jobs:
+  cles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Les clés sont-elles là ? (jamais affichées)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          APPLI_CODE: ${{ secrets.APPLI_CODE }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+        run: |
+          for k in CLOUDFLARE_API_TOKEN APPLI_CODE YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN YT_REFRESH_TOKEN_EN; do
+            if [ -n "${!k}" ]; then echo "$k : présent"; else echo "$k : absent"; fi
+          done
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || exit 0
+          a() { curl -sS -H "Authorization: Bearer $(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')" "https://api.cloudflare.com/client/v4/$1"; }
+          echo "jeton : $(a user/tokens/verify | jq -r '.result.status // ("refusé " + ((.errors[0].code // "?") | tostring))')"
+          id=$(a accounts | jq -r '.result[0].id // empty'); n=$(a accounts | jq -r '.result | length')
+          echo "::add-mask::$id"
+          echo "comptes ouverts par ce jeton : $n"
+          [ -n "$id" ] && echo "adresse workers.dev : $(a "accounts/$id/workers/subdomain" | jq -r 'if .result.subdomain then "déjà choisie" else "pas encore (" + ((.errors[0].code // "?") | tostring) + ")" end')"
