@@ -478,23 +478,30 @@
   }
  },
  {
-  "id": "v26",
+  "id": "v53",
   "quand": "2027-01-08T20:30",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, « à table » te fait APPARAÎTRE à table 🍝 #shorts",
-  "texte": "Dans cette ville, quand ta mère crie « à table », tu apparais à table, où que tu sois 🍝 Je lui ai demandé d'arrêter de crier. Et samedi, je me suis perdu dans la forêt… ❄️\n\nTu peux le ramener : écris « À TABLE » 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "LE MONSTRE SOUS MON LIT A PEUR DE MOI 😱 #shorts",
+  "texte": "Y a un monstre sous mon lit. Et il a peur de MOI 😱 Il dort avec une veilleuse et un doudou… et le doudou, c'est moi 🧸 Mais demain j'ai 10 ans. Et après 10 ans, on les voit plus 💔\n\nEt le tien, sous ton lit, il s'appelle comment ? 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v26.mp4",
-  "miniature": "ville/miniatures/v26.jpg",
-  "sous_titres": "ville/srt/v26.srt"
+  "video": "ville/v53.mp4",
+  "miniature": "ville/miniatures/v53.jpg",
+  "sous_titres": "ville/srt/v53.srt",
+  "langues": {
+   "en": {
+    "titre": "THE MONSTER UNDER MY BED IS SCARED OF ME 😱 #shorts",
+    "texte": "There's a monster under my bed. And he's scared of ME 😱 He sleeps with a night light and a plushie… and the plushie is me 🧸 But tomorrow I turn 10. And after 10, you can't see them anymore 💔\n\nWhat's the name of yours? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v53.en.srt"
+   }
+  }
  },
  {
   "id": "v43_en",
