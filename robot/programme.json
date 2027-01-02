@@ -788,23 +788,30 @@
   }
  },
  {
-  "id": "v35",
+  "id": "v62",
   "quand": "2027-01-13T10:00",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, les bébés PARLENT… jusqu'à 1 an 👶 #shorts",
-  "texte": "Dans cette ville, les bébés parlent jusqu'à leur premier anniversaire 👶 Après, ils oublient tout. Et ce soir, à 23 h 59, ma petite sœur m'a appelé pour me dire un secret… 🥹\n\nT'as choisi ta maison pour qui, toi ? Un prénom 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "IL ME RESTE 1 % 🪫😭 #shorts",
+  "texte": "Ici, on marche à la batterie 🔋 Et pour recharger, y a qu'un truc : un câlin. Sauf que j'ai dit devant tout le monde que c'était pour les bébés… 12 %. 6 %. 1 %. Et là, j'ai vu la batterie de maman 💔\n\nEt toi, t'es à combien là ? Écris ton % 🔋👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v35.mp4",
-  "miniature": "ville/miniatures/v35.jpg",
-  "sous_titres": "ville/srt/v35.srt"
+  "video": "ville/v62.mp4",
+  "miniature": "ville/miniatures/v62.jpg",
+  "sous_titres": "ville/srt/v62.srt",
+  "langues": {
+   "en": {
+    "titre": "I HAVE 1% LEFT 🪫😭 #shorts",
+    "texte": "Here, we run on batteries 🔋 And there's only one way to recharge: a hug. Except I said in front of everyone that hugs are for babies… 12%. 6%. 1%. And then I saw Mom's battery 💔\n\nWhat % are you at right now? 🔋👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v62.en.srt"
+   }
+  }
  },
  {
   "id": "v63",
