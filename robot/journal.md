@@ -1,6 +1,6 @@
 # Journal du robot
 
-Dernier changement : 02/01/2027 à 00:41 (heure de Paris)
+Dernier changement : 02/01/2027 à 02:12 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
 - Instagram : branché sur le compte bloxdaily_official
@@ -31,21 +31,21 @@ Dernier changement : 02/01/2027 à 00:41 (heure de Paris)
 | 07/01 20:30 | MA MÈRE EST LE BOSS FINAL 💀 #shorts | à venir | non prévu | non prévu |
 | 07/01 21:30 | THE DAD NOBODY WANTS 💔 #shorts | non prévu | non prévu | [programmé le 07/01 à 21:30](https://youtu.be/kEvTrAASRu4) |
 | 08/01 01:30 | DON'T MOVE 🫵 (especially your thumb) #shorts | non prévu | non prévu | à venir |
-| 08/01 10:00 | Dans cette ville, tu te recharges avec des câlins 🔋 #shorts | à venir | à venir | non prévu |
-| 08/01 20:30 | Dans cette ville, « à table » te fait APPARAÎTRE à table 🍝 #shorts | à venir | à venir | non prévu |
+| 08/01 10:00 | J'AI VENDU MA PETITE SŒUR 😭 (2 €) #shorts | à venir | à venir | non prévu |
+| 08/01 20:30 | LE MONSTRE SOUS MON LIT A PEUR DE MOI 😱 #shorts | à venir | à venir | non prévu |
 | 08/01 21:30 | EVERYBODY FORGETS ME 😭 #shorts | non prévu | non prévu | [programmé le 08/01 à 21:30](https://youtu.be/JPSZBKSEXv8) |
 | 09/01 01:30 | DON'T SWIPE 😭 #shorts | non prévu | non prévu | [programmé le 09/01 à 01:30](https://youtu.be/ppD1UzluAFo) |
-| 09/01 10:00 | Dans cette ville, quand tu rigoles, tu DÉCOLLES 😂 #shorts | à venir | à venir | non prévu |
-| 09/01 20:30 | Dans cette ville, ton doudou se bat pour toi la nuit 🧸 #shorts | à venir | à venir | non prévu |
+| 09/01 10:00 | COMPTE LES PORTES AVEC MOI 🚪 (y en a une de trop) #shorts | à venir | à venir | non prévu |
+| 09/01 20:30 | JE PEUX PAS DIRE NON 😭 (j'ai 3 crocodiles) #shorts | à venir | à venir | non prévu |
 | 09/01 21:30 | DON'T SMILE 😐 (it makes you older) #shorts | non prévu | non prévu | [programmé le 09/01 à 21:30](https://youtu.be/0uAP6tLpbqY) |
 | 10/01 01:30 | If you swallow, she hears you 👂😱 #shorts | non prévu | non prévu | [programmé le 10/01 à 01:30](https://youtu.be/cP4SKxflJRg) |
-| 10/01 10:00 | Dans cette ville, le dimanche, on ÉCHANGE nos parents 🔄 #shorts | à venir | à venir | non prévu |
-| 10/01 20:30 | Dans cette ville, tu reçois une lettre de TOI à 80 ans ✉️ #shorts | à venir | à venir | non prévu |
-| 11/01 10:00 | Dans cette ville, chaque secret devient une PIERRE 🎒 #shorts | à venir | à venir | non prévu |
-| 11/01 20:30 | Dans cette ville, on a tous un BOUTON PAUSE dans le dos ⏸️ #shorts | à venir | à venir | non prévu |
-| 12/01 10:00 | Dans cette ville, les animaux parlent UNE minute par an 🐾 #shorts | à venir | à venir | non prévu |
-| 12/01 20:30 | Dans cette ville, tu dis pardon… et ça se répare 🩹 #shorts | à venir | à venir | non prévu |
+| 10/01 10:00 | ON M'A LIVRÉ UN PAPI 📦😭 #shorts | à venir | à venir | non prévu |
+| 10/01 20:30 | MON DOUBLE EST MIEUX QUE MOI 😡 #shorts | à venir | à venir | non prévu |
+| 11/01 10:00 | MON CHIEN PARLE 1 MINUTE PAR AN 🐶😭 #shorts | à venir | à venir | non prévu |
+| 11/01 20:30 | J'AI TROUVÉ LE BOUTON PAUSE ⏸️😱 #shorts | à venir | à venir | non prévu |
+| 12/01 10:00 | CE SOIR, MA MÈRE A 10 ANS 😱 #shorts | à venir | à venir | non prévu |
+| 12/01 20:30 | J'AI REÇU UNE LETTRE DE MOI À 80 ANS 😭 #shorts | à venir | à venir | non prévu |
 | 13/01 10:00 | Dans cette ville, les bébés PARLENT… jusqu'à 1 an 👶 #shorts | à venir | à venir | non prévu |
-| 13/01 20:30 | Dans cette ville, les mamans ont des yeux DERRIÈRE la tête 👀 #shorts | à venir | à venir | non prévu |
+| 13/01 20:30 | MON DOUDOU SE BAT LA NUIT 🧸⚔️ #shorts | à venir | à venir | non prévu |
 | 14/01 10:00 | Dans cette ville, une nuit par an, tes parents ont TON âge 🌙 #shorts | à venir | à venir | non prévu |
 | 14/01 20:30 | Dans cette ville, « à table »… LA SUITE 🍝 #shorts | à venir | à venir | non prévu |
