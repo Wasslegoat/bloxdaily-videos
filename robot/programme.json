@@ -736,23 +736,30 @@
   }
  },
  {
-  "id": "v33",
+  "id": "v60",
   "quand": "2027-01-12T10:00",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, les animaux parlent UNE minute par an 🐾 #shorts",
-  "texte": "Dans cette ville, une fois par an, les animaux parlent. Une minute, pas plus 🐾 Mon chien a quinze ans. Et il a attendu trente secondes avant de me poser sa question… 🥹\n\nLe tien, il te dirait quoi ? 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "CE SOIR, MA MÈRE A 10 ANS 😱 #shorts",
+  "texte": "Ici, une nuit par an, tes parents ont ton âge 🌙 Elle a sauté sur son propre canapé, trouvé le chocolat caché (c'est elle qui le cache)… et puis l'orage a coupé la lumière. Et j'ai appris un secret 💛\n\nTa mère à ton âge… ce serait ta copine ? 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v33.mp4",
-  "miniature": "ville/miniatures/v33.jpg",
-  "sous_titres": "ville/srt/v33.srt"
+  "video": "ville/v60.mp4",
+  "miniature": "ville/miniatures/v60.jpg",
+  "sous_titres": "ville/srt/v60.srt",
+  "langues": {
+   "en": {
+    "titre": "TONIGHT, MY MOM IS 10 YEARS OLD 😱 #shorts",
+    "texte": "Here, one night a year, your parents are your age 🌙 She jumped on her own couch, found the hidden chocolate (she's the one who hides it)… and then the storm turned off the lights. And I learned a secret 💛\n\nYour mom at your age… would she be your friend? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v60.en.srt"
+   }
+  }
  },
  {
   "id": "v34",
