@@ -345,6 +345,27 @@
   "sous_titres": "ville/srt/v51_en.srt"
  },
  {
+  "id": "film_zero_en",
+  "quand": "2027-01-06T23:00",
+  "reseaux": [
+   "youtube_en"
+  ],
+  "titre": "In this town, EVERYONE has a price on their head… mine is ZERO",
+  "texte": "In this town, everyone has a price floating over their head. The baker: twelve thousand. Maya: one million. And me… zero.\nTonight, at 8 PM, every zero has to leave. Unless somebody pays to keep them.\n\n👇 Who's the person you would NEVER let go? Write their name. Their price drops to zero.\n🗄️ And who do you think owns the drawer with no name, the one that says minus one?\n\n0:00 Everyone has a price over their head\n0:24 Life when you're worth zero\n1:45 The Great Weighing\n2:29 Who changes the prices at night?\n3:10 The drawers under the town hall\n4:24 8 PM: how much to keep me?\n5:06 The Scale's question\n5:20 What zero really means\n6:03 Maya's million\n6:45 The whole town\n7:26 And you? Your price?\n\nStory, characters and images: original creation by Blox Daily Stories.\nMusic: FreePD.com (CC0).\nSynthetic voices: Kokoro (Apache 2.0).\n\n#story #animation #inthistown",
+  "tags": [
+   "in this town",
+   "story",
+   "animation",
+   "storytime",
+   "animated story",
+   "price",
+   "priceless"
+  ],
+  "video": "long/zero_en.mp4",
+  "miniature": "long/zero_en.jpg",
+  "sous_titres": "long/srt/zero_en.srt"
+ },
+ {
   "id": "v50_en",
   "quand": "2027-01-07T01:30",
   "reseaux": [
