@@ -1158,6 +1158,35 @@
   "sous_titres": "ville/srt/v61_en.srt"
  },
  {
+  "id": "film_plume",
+  "quand": "2027-01-20T16:00",
+  "reseaux": [
+   "youtube"
+  ],
+  "titre": "Et si TOUTE LA VILLE faisait semblant de te trouver FAIBLE ?",
+  "texte": "Dans cette ville, t'es la personne la plus faible. La porte de l'école s'ouvre même pas quand tu pousses. Ta cousine de quatre ans te bat au bras de fer. Toute la ville t'appelle Plume.\nEt hier soir, derrière l'école, t'as trouvé une porte cassée en deux. Avec, au milieu… la forme de ta main.\n\n⏱️ 1 439 habitants. 1 440 minutes dans une journée. À la fin, il en manque une : la tienne.\n👇 Écris ton heure en commentaire (exemple : 21 h 07). Chaque minute est gardée par quelqu'un.\n\n0:00 La personne la plus faible de la ville\n0:28 La vie de Plume\n1:45 Le camion de 23 heures\n2:20 Le cahier : les règles de Plume\n2:57 Un bus, un doigt\n3:38 La main dans la poche\n4:27 L'entraînement secret\n5:29 Le monsieur gris\n7:09 En bas\n8:32 Une minute chacun\n9:51 Règle n° 100\n\n▶️ Dans la même ville : le film de l'ombre, le film du prix et le film du bouton sont sur la chaîne.\n\nHistoire, personnages et images : création originale BloxDaily.\nMusiques : FreePD.com (CC0).\nVoix de synthèse, à partir de voix du projet kyutai/tts-voices (CC BY 4.0).\n\n#histoire #animation #danscetteville",
+  "tags": [
+   "dans cette ville",
+   "histoire",
+   "animation",
+   "storytime",
+   "histoire animée",
+   "film animation français",
+   "et si",
+   "super pouvoir caché"
+  ],
+  "video": "long/plume.mp4",
+  "miniature": "long/plume.jpg",
+  "sous_titres": "long/srt/plume.srt",
+  "langues": {
+   "en": {
+    "titre": "What if YOUR WHOLE TOWN was pretending you're WEAK?",
+    "texte": "In this town, you're the weakest person. The school door won't even move when you push it. Your four-year-old cousin beats you at arm wrestling. The whole town calls you Feather.\nAnd last night, behind the school, you found a door snapped in half. And right in the middle… the shape of your hand.\n\n⏱️ 1,439 people. 1,440 minutes in a day. At the end, one minute is missing: yours.\n👇 Write your time in the comments (like 9:07). Every minute is held by someone.\n\n0:00 The weakest person in town\n0:29 Feather's life\n1:48 The 11 PM truck\n2:21 The notebook: the Feather rules\n2:56 One bus, one finger\n3:34 The hand in the pocket\n4:24 The secret training\n5:23 The gray man\n6:59 Down below\n8:21 One minute each\n9:40 Rule #100\n\nStory, characters and images: original creation by Blox Daily Stories.\nMusic: FreePD.com (CC0).\nSynthetic voices: Kokoro (Apache 2.0).\n\n#story #animation #inthistown",
+    "sous_titres": "long/srt/plume.en.srt"
+   }
+  }
+ },
+ {
   "id": "film_plume_en",
   "quand": "2027-01-20T21:30",
   "reseaux": [
