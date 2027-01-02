@@ -1,6 +1,6 @@
 # Journal du robot
 
-Dernier changement : 02/01/2027 à 10:40 (heure de Paris)
+Dernier changement : 02/01/2027 à 12:36 (heure de Paris)
 
 - YouTube : branché sur la chaîne BloxDaily
 - Instagram : branché sur le compte bloxdaily_official
@@ -24,7 +24,7 @@ Dernier changement : 02/01/2027 à 10:40 (heure de Paris)
 | 05/01 21:30 | I'M IMMORTAL 😭 #shorts | non prévu | non prévu | [programmé le 05/01 à 21:30](https://youtu.be/WclgWbCCMT4) |
 | 06/01 01:30 | I ATE THE MOON 😭 #shorts | non prévu | non prévu | [programmé le 06/01 à 01:30](https://youtu.be/0QGOuJ8f3G0) |
 | 06/01 10:00 | MA MÈRE EST LA MÉTÉO ⛈️ #shorts | [programmé le 06/01 à 10:00](https://youtu.be/JM1EzKr4V0k) | non prévu | non prévu |
-| 06/01 20:30 | BOUGE PAS 🫵 (surtout ton pouce) #shorts | à venir | non prévu | non prévu |
+| 06/01 20:30 | BOUGE PAS 🫵 (surtout ton pouce) #shorts | [programmé le 06/01 à 20:30](https://youtu.be/NzcTf2rL5DE) | non prévu | non prévu |
 | 06/01 21:30 | MY MOM IS THE FINAL BOSS 💀 #shorts | non prévu | non prévu | [programmé le 06/01 à 21:30](https://youtu.be/qk7A0wbz-LE) |
 | 07/01 01:30 | I'M AN NPC 😭 (I only have one line) #shorts | non prévu | non prévu | à venir |
 | 07/01 10:00 | JE SUIS UN PNJ 😭 (j'ai qu'une phrase) #shorts | à venir | non prévu | non prévu |

@@ -212,5 +212,15 @@
    "le": "02/01/2027 09:21",
    "sous_titres": "mis"
   }
+ },
+ "v45": {
+  "youtube": {
+   "statut": "programmé le 06/01 à 20:30",
+   "lien": "https://youtu.be/NzcTf2rL5DE",
+   "video": "NzcTf2rL5DE",
+   "miniature": "à mettre",
+   "envoye": "02/01/2027",
+   "le": "02/01/2027 12:36"
+  }
  }
 }
