@@ -152,7 +152,7 @@ class YouTube:
         try:
             _, r = appel(OAUTH, urllib.parse.urlencode({"client_id": cles["YT_CLIENT_ID"], "client_secret": cles["YT_CLIENT_SECRET"], "refresh_token": cles[jeton], "grant_type": "refresh_token"}).encode())
             self.auth = {"Authorization": "Bearer " + r["access_token"]}
-            c = self.lit("channels", part="snippet", mine="true").get("items", [])
+            c = self.lit("channels", part="snippet,status", mine="true").get("items", [])
             if c and not chaine:  # chaîne anglaise : reconnue à son nom exact, jamais la chaîne française
                 if c[0]["id"] == CHAINE:
                     raise Refus("cette clé ouvre la chaîne française : refaire la connexion en choisissant BloxDaily Stories")
@@ -164,6 +164,9 @@ class YouTube:
             self.titres = {simple(i["snippet"]["title"]): i["snippet"]["resourceId"]["videoId"] for i in self.lit("playlistItems", part="snippet", playlistId="UU" + chaine[2:], maxResults="50").get("items", [])}
             self.pret = True
             connexion(reseau, f"branché sur la chaîne {c[0]['snippet']['title']}")
+            tel = c[0].get("status", {}).get("longUploadsStatus")  # « allowed » = numéro de téléphone vérifié sur cette chaîne
+            if tel:
+                connexion(f"{reseau}_telephone", "numéro vérifié" if tel == "allowed" else f"numéro pas encore vérifié sur cette chaîne ({tel})")
         except Refus as e:
             if "quota" in str(e):  # trop d'appels aujourd'hui : rien n'est cassé, ça repart le lendemain vers 9 h
                 return print(f"{reseau} : limite de Google atteinte pour aujourd'hui, la suite attend", flush=True)
