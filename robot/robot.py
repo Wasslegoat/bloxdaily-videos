@@ -51,7 +51,7 @@ def appel(url, donnees=None, entetes=None, methode=None, delai=120):
         corps = e.read().decode("utf-8", "replace")
         try:
             m = json.loads(corps).get("error")
-            m = (m.get("error_user_msg") or m.get("message")) if isinstance(m, dict) else f"{m} {json.loads(corps).get('error_description', '')}"
+            m = (m.get("error_user_msg") or m.get("message")) + (f" [code {m['code']}{'/' + str(m['error_subcode']) if m.get('error_subcode') else ''}]" if "blocked" in str(m.get("message")) and m.get("code") != e.code else "") if isinstance(m, dict) else f"{m} {json.loads(corps).get('error_description', '')}"
         except ValueError:
             m = corps[:200]
         raise Refus(f"{e.code} : {m}") from None
