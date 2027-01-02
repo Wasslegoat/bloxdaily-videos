@@ -807,23 +807,30 @@
   "sous_titres": "ville/srt/v35.srt"
  },
  {
-  "id": "v36",
+  "id": "v63",
   "quand": "2027-01-13T20:30",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, les mamans ont des yeux DERRIÈRE la tête 👀 #shorts",
-  "texte": "Dans cette ville, les mamans ont des yeux derrière la tête, pour de vrai 👀 Devant, la mienne sourit toujours. Et hier, elle a oublié que j'étais derrière elle… 💔\n\nMets-lui un ❤️ : elle le verra 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "MON DOUDOU SE BAT LA NUIT 🧸⚔️ #shorts",
+  "texte": "Chaque matin, mon doudou est tout abîmé. Et moi, je fais jamais de cauchemars. Bizarre, non ? 🧸 Alors cette nuit, j'ai fait semblant de dormir… et à minuit, il a mis une casserole sur sa tête ⚔️\n\nTon doudou, il s'appelle comment ? 👇\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v36.mp4",
-  "miniature": "ville/miniatures/v36.jpg",
-  "sous_titres": "ville/srt/v36.srt"
+  "video": "ville/v63.mp4",
+  "miniature": "ville/miniatures/v63.jpg",
+  "sous_titres": "ville/srt/v63.srt",
+  "langues": {
+   "en": {
+    "titre": "MY TEDDY BEAR FIGHTS AT NIGHT 🧸⚔️ #shorts",
+    "texte": "Every morning, my teddy bear is all beat up. And I never have nightmares. Weird, right? 🧸 So last night, I pretended to sleep… and at midnight, he put a pot on his head ⚔️\n\nWhat's your teddy's name? 👇\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v63.en.srt"
+   }
+  }
  },
  {
   "id": "v37",
