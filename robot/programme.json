@@ -658,23 +658,30 @@
   }
  },
  {
-  "id": "v30",
+  "id": "v57",
   "quand": "2027-01-10T20:30",
   "reseaux": [
    "youtube",
    "instagram"
   ],
-  "titre": "Dans cette ville, tu reçois une lettre de TOI à 80 ans ✉️ #shorts",
-  "texte": "Dans cette ville, à dix ans, tu reçois une lettre de toi à 80 ans ✉️ Celle de Maya disait juste : « Épouse pas Kevin. » Dans la mienne, il y avait une seule ligne… 🥹\n\nTu t'écrirais quoi, toi ? En une phrase 👇\n\n#danscetteville #histoire #storytime #animation",
+  "titre": "MON DOUBLE EST MIEUX QUE MOI 😡 #shorts",
+  "texte": "Mon double est arrivé lundi. Il range sa chambre, il mange des choux, il a eu 20 sur 10 en maths 😡 Un soir, il était assis à MA place. Alors maman a servi deux assiettes de purée 🌋\n\nÉcris ton pire défaut 👇 C'est à ça qu'on te reconnaît 💛\n\n#danscetteville #histoire #storytime #animation",
   "tags": [
    "dans cette ville",
    "histoire",
    "storytime",
    "animation"
   ],
-  "video": "ville/v30.mp4",
-  "miniature": "ville/miniatures/v30.jpg",
-  "sous_titres": "ville/srt/v30.srt"
+  "video": "ville/v57.mp4",
+  "miniature": "ville/miniatures/v57.jpg",
+  "sous_titres": "ville/srt/v57.srt",
+  "langues": {
+   "en": {
+    "titre": "MY DOUBLE IS BETTER THAN ME 😡 #shorts",
+    "texte": "My double showed up on Monday. He cleans his room, he eats cabbage, he got 20 out of 10 in math 😡 One night, he was sitting in MY seat. So Mom served two plates of mashed potatoes 🌋\n\nType your worst flaw 👇 That's how they know it's you 💛\n\n#inthistown #story #storytime #animation",
+    "sous_titres": "ville/srt/v57.en.srt"
+   }
+  }
  },
  {
   "id": "v31",
